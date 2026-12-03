@@ -432,6 +432,9 @@ transition: color 0.15s;
 @media (max-width: 800px) {
 .topbar { padding: 0 20px; }
 .topbar-place { display: none; }
+.topbar-name, .topbar-tab { white-space: nowrap; }
+.topbar-name { font-size: 11px; letter-spacing: 0.08em; }
+.topbar-right { gap: 14px; font-size: 10px; letter-spacing: 0.06em; }
 .hero { padding: 50px 20px 44px; flex-direction: column; gap: 24px; }
 .hero-sub { text-align: left; }
 .experience { grid-template-columns: 1fr; gap: 24px; padding: 36px 20px; align-items: start; }
@@ -461,6 +464,7 @@ footer { padding: 18px 20px; flex-direction: column; gap: 12px; align-items: fle
     <span class="topbar-place">Conceptual Artist — Berlin / Delhi / NYC / Paris</span>
     <a class="topbar-tab" href="/commission/">Commission</a>
     <a class="topbar-tab" href="/available-works/">Available Works</a>
+    <a class="topbar-tab" href="/cv">CV</a>
   </span>
 </div>
 
