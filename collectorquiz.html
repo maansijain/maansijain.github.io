@@ -56,7 +56,7 @@ img{display:block}
 .progress-bar{border-bottom:1px solid var(--black);height:3px;background:var(--grey-light)}
 .progress-fill{height:3px;background:var(--red);width:0;transition:width .3s ease}
 .question-count{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--grey-mid)}
-.quiz-body{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 91px);border-bottom:1px solid var(--black)}
+.quiz-body{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 47px);border-bottom:1px solid var(--black)}
 .quiz-left{border-right:1px solid var(--black);overflow:hidden;min-height:400px}
 .quiz-left img{width:100%;height:100%;object-fit:cover}
 .quiz-right{padding:60px var(--pad);display:flex;flex-direction:column}
@@ -145,10 +145,6 @@ img{display:block}
 
 <section id="quiz" class="screen">
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-  <div class="quiz-topbar">
-    <div class="question-count" id="questionCount"></div>
-    <div class="topbar-right">what kind of collector are you?</div>
-  </div>
   <div class="quiz-body">
     <div class="quiz-left"><img id="questionImage" src="" alt="" /></div>
     <div class="quiz-right"><div id="questionArea"></div></div>
@@ -316,7 +312,6 @@ function startQuiz(){current=0;scores={};ORDER.forEach(k=>scores[k]=0);show('qui
 function renderQ(){
   const q=questions[current];
   $('progressFill').style.width=(current/questions.length*100)+'%';
-  $('questionCount').textContent='question '+(current+1)+' of '+questions.length;
   $('questionImage').src=(IMGMAP[q.img]||q.img);$('questionImage').alt='';
   const area=$('questionArea');area.innerHTML='';
   const h=document.createElement('div');h.className='question-text';h.textContent=q.q;area.appendChild(h);
