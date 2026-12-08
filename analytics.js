@@ -1,4 +1,15 @@
-/* Site analytics: Google is contacted only after affirmative consent. */
+/* Site analytics: GoatCounter (cookie-free, no personal data) counts every visit.
+   Google is contacted only after affirmative consent. */
+(() => {
+  'use strict';
+  if (!document.querySelector('script[data-goatcounter]')) {
+    const gc = document.createElement('script');
+    gc.async = true;
+    gc.src = 'https://gc.zgo.at/count.js';
+    gc.dataset.goatcounter = 'https://maansijain.goatcounter.com/count';
+    document.head.append(gc);
+  }
+})();
 (() => {
   'use strict';
   const id = 'G-5XNQZ1897M';
@@ -60,11 +71,12 @@
   const panel = document.createElement('section');
   panel.id = 'mj-consent';
   panel.setAttribute('aria-label', 'Analytics preferences');
-  panel.innerHTML = '<strong>Website analytics</strong><p>May we use Google Analytics cookies to understand page visits, link clicks and interactions with this site? Google processes browsing and device information. Advertising features are disabled. Your choice is remembered for six months. You can change it at any time.</p><p><a href="/analytics-privacy.html">Analytics privacy details</a></p><div><button type="button" data-choice="denied">Decline analytics</button><button type="button" data-choice="granted">Allow analytics</button><button type="button" data-close hidden>Close</button></div>';
+  panel.innerHTML = '<span>analytics? <a href="/analytics-privacy.html" aria-label="Analytics privacy details">info</a></span><div><button type="button" data-choice="granted" aria-label="Allow analytics">ok</button><button type="button" data-choice="denied" aria-label="Decline analytics">no</button><button type="button" data-close hidden aria-label="Close">&times;</button></div>';
   const settings = document.createElement('button');
   settings.type = 'button';
   settings.id = 'mj-privacy-settings';
-  settings.textContent = 'Analytics preferences';
+  settings.textContent = 'analytics';
+  settings.setAttribute('aria-label', 'Analytics preferences');
   settings.setAttribute('aria-controls', panel.id);
   function visibility(open) {
     panel.hidden = !open;

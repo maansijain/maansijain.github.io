@@ -27,3 +27,7 @@ Create event-scoped custom dimensions for the string parameters above that you w
 The broader scope uses consent key v2, so old workshop-only consent is not reused. Only consented, unblocked visits can be measured. The new measurement ID was supplied by the site owner for maansijain.com on 7 October 2026. The old property ID is no longer used.
 
 Account setup and real Google event receipt are still unverified. Enhanced measurement must be turned off before publishing to prevent additional automatic collection beyond these events. This cannot be controlled reliably by the site's `send_page_view: false` setting.
+
+## GoatCounter
+
+Cookie-free visit counter for every visitor (no consent needed). Loaded by `analytics.js` for all pages that include it. Dashboard: https://maansijain.goatcounter.com (site code `maansijain`).
