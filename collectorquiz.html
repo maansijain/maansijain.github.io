@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>what kind of collector are you? maansi jain</title>
+<meta name="claude:search" content="A personality quiz in a white gallery style: eight questions match the visitor to one of eight historic art collectors, then show three or four artworks with prices and collect buttons. Bold black uppercase type with one red accent.">
+<meta name="description" content="what kind of collector are you? a quiz for people who collect, or want to start collecting, contemporary art in berlin, new york, miami, paris and hong kong. eight questions match you with a great collector from history and the work by berlin artist maansi jain that belongs with you: editions from €450, works on paper and warped plexiglass sculpture." />
+<meta name="keywords" content="what kind of collector are you, art collector quiz, collect art, how to start collecting art, buy contemporary art, buy art online, emerging artists to collect, collecting art in berlin, buy art berlin, berlin art collectors, berlin art week, gallery weekend berlin, collecting art in new york, buy art nyc, new york art collectors, armory show, frieze new york, collecting art in miami, miami art week, art basel miami beach, miami art collectors, collecting art in paris, buy art paris, paris art collectors, art basel paris, collecting art in hong kong, buy art hong kong, hong kong art collectors, art basel hong kong, first art purchase, affordable art, limited edition photography, works on paper, oil pastel drawings, contemporary sculpture, plexiglass sculpture, analog photography, warp mafia, maansi jain, indian artist berlin, women collectors, art herstory, peggy guggenheim, gertrude stein, louisine havemeyer, cone sisters, gertrude vanderbilt whitney" />
+<meta name="author" content="maansi jain" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://maansijain.com/collectorquiz.html" />
+<meta property="og:url" content="https://maansijain.com/collectorquiz.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="what kind of collector are you?" />
+<meta property="og:description" content="eight questions, eight great collectors from art herstory. find out which one you are, and which work belongs with you. for collectors in berlin, new york, miami, paris and hong kong." />
+<meta property="og:image" content="https://maansijain.com/images/editions/maansi-jain-magic-2026.jpg" />
+<meta property="og:site_name" content="maansi jain" />
+<meta property="og:image:alt" content="magic, 2026, maansi jain" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="what kind of collector are you?" />
+<meta name="twitter:description" content="eight questions, eight great collectors from art herstory. find out which one you are." />
+<meta name="twitter:image" content="https://maansijain.com/images/editions/maansi-jain-magic-2026.jpg" />
+<link rel="stylesheet" href="/analytics.css">
+<script defer src="/analytics.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--white:#fff;--black:#111;--red:#e8321a;--grey-light:#e8e8e8;--grey-mid:#aaa;--grey-text:#666;--font:'Helvetica Neue',Helvetica,Arial,sans-serif;--pad:40px}
+html{font-size:13px;-webkit-font-smoothing:antialiased}
+body{background:var(--white);color:var(--black);font-family:var(--font);font-size:13px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.topbar,.quiz-topbar{border-bottom:1px solid var(--black);padding:0 var(--pad);height:44px;display:flex;align-items:center;justify-content:space-between}
+.topbar-name{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.topbar-right{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-text)}
+.screen{display:none}.screen.active{display:block}
+.hero{border-bottom:1px solid var(--black);padding:80px var(--pad) 70px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.hero-headline{font-size:clamp(52px,9vw,110px);font-weight:700;line-height:.92;letter-spacing:-.03em;text-transform:uppercase;max-width:820px}
+.hero-headline span{color:var(--red)}
+.hero-sub{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#888;text-align:right;line-height:2;flex-shrink:0}
+.landing-intro{border-bottom:1px solid var(--black);padding:48px var(--pad);display:flex;justify-content:space-between;align-items:flex-start;gap:60px}
+.landing-intro-text{max-width:480px}
+.landing-intro-text p{font-size:13px;line-height:1.8;color:#444;margin-bottom:14px}
+.btn{display:inline-block;font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:13px 28px;border:none;cursor:pointer;transition:background .15s}
+.btn-red{background:var(--red);color:var(--white)}.btn-red:hover{background:var(--black)}
+.btn-black{background:var(--black);color:var(--white)}.btn-black:hover{background:var(--red)}
+.btn-line{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--grey-text);border-bottom:1px solid var(--grey-light);padding-bottom:2px;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;font-family:var(--font)}
+.btn-line:hover{color:var(--black);border-color:var(--black)}
+.strip{border-bottom:1px solid var(--black)}
+.strip img{width:100%;height:auto}
+.strip img:last-child{border-right:none}
+.progress-bar{border-bottom:1px solid var(--black);height:3px;background:var(--grey-light)}
+.progress-fill{height:3px;background:var(--red);width:0;transition:width .3s ease}
+.question-count{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--grey-mid)}
+.quiz-body{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 91px);border-bottom:1px solid var(--black)}
+.quiz-left{border-right:1px solid var(--black);overflow:hidden;min-height:400px}
+.quiz-left img{width:100%;height:100%;object-fit:cover}
+.quiz-right{padding:60px var(--pad);display:flex;flex-direction:column}
+.question-text{font-size:clamp(22px,3vw,36px);font-weight:700;letter-spacing:-.02em;text-transform:uppercase;line-height:1.05;margin-bottom:48px}
+.option-btn{display:block;width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--grey-light);padding:16px 0;font-family:var(--font);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey-text);cursor:pointer;transition:color .15s,border-color .15s}
+.option-btn:last-child{border-bottom:1px solid var(--grey-light)}
+.option-btn:hover{color:var(--black);border-color:var(--black)}
+.result-hero{border-bottom:1px solid var(--black);padding:60px var(--pad) 50px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.eyebrow,.section-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey-mid);margin-bottom:16px}
+.result-name{font-size:clamp(46px,8vw,100px);font-weight:700;letter-spacing:-.03em;text-transform:uppercase;line-height:.92}
+.result-name span{color:var(--red)}
+.result-story{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--black)}
+.result-story>div{padding:48px var(--pad)}
+.result-story>div:first-child{border-right:1px solid var(--black)}
+.story-text{font-size:15px;line-height:1.8;color:#333}
+.you-text{font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.who{margin-top:24px}.who summary{display:inline-block;cursor:pointer;list-style:none;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--grey-text);border-bottom:1px solid var(--grey-light);padding-bottom:2px}.who summary::-webkit-details-marker{display:none}.who summary:hover{color:var(--black);border-color:var(--black)}.who[open] summary{color:var(--red);border-color:var(--red)}.who div{margin-top:12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#444}
+.works-head{padding:24px var(--pad);border-bottom:1px solid var(--black)}
+.works{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));border-bottom:1px solid var(--black)}
+.work{border-right:1px solid var(--black);display:flex;flex-direction:column}
+.work:last-child{border-right:none}
+.work-img{aspect-ratio:4/5;overflow:hidden;border-bottom:1px solid var(--black);background:#fafafa}
+.work-img img{width:100%;height:100%;object-fit:cover}
+.work-img.set{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.work-meta{padding:20px var(--pad) 28px;display:flex;flex-direction:column;gap:6px;flex:1}
+.work-kind{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:700}
+.work-title{font-size:14px;font-weight:700;line-height:1.35}
+.work-detail{font-size:12px;color:#666;line-height:1.6}
+.work-price{font-size:12px;font-weight:700;margin-bottom:12px}
+.work-meta .btn{margin-top:auto;align-self:flex-start}
+.result-actions{padding:24px var(--pad);border-bottom:1px solid var(--black);display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.toast{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.signup{padding:48px var(--pad);border-bottom:1px solid var(--black);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.signup-text{font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.signup>*{min-width:0}.signup-text span{color:var(--red);overflow-wrap:anywhere}
+.signup form{display:flex;border:1px solid var(--black)}
+.signup input{flex:1;min-width:0;border:none;padding:14px 16px;font-family:var(--font);font-size:16px;background:var(--white);color:var(--black);outline:none}
+.signup input::placeholder{color:var(--grey-mid)}
+.signup button{border-radius:0;flex:none;padding:13px 18px}
+.signup-note{grid-column:1/-1;font-size:11px;color:var(--grey-mid);margin-top:-24px}
+@media (max-width:700px){.signup{grid-template-columns:1fr;gap:24px}.signup-note{margin-top:-8px}}
+@media (max-width:700px){
+:root{--pad:20px}
+.hero,.result-hero{flex-direction:column;align-items:flex-start;padding:40px var(--pad) 36px}
+.hero-sub{text-align:left}
+
+.landing-intro{flex-direction:column;gap:24px}
+.quiz-body{grid-template-columns:1fr;min-height:unset}
+.quiz-left{height:220px;min-height:unset;border-right:none;border-bottom:1px solid var(--black)}
+.quiz-right{padding:36px var(--pad)}
+.question-text{margin-bottom:28px}
+.result-story{grid-template-columns:1fr}
+.result-story>div:first-child{border-right:none;border-bottom:1px solid var(--black)}
+.works{grid-template-columns:1fr}
+.work{border-right:none;border-bottom:1px solid var(--black)}
+.work:last-child{border-bottom:none}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"what kind of collector are you?","url":"https://maansijain.com/collectorquiz.html","description":"a quiz for art collectors in berlin, new york, miami, paris and hong kong: eight questions match you with a great collector from history and a work by maansi jain.","inLanguage":"en","keywords":"art collector quiz, collect art berlin, collect art new york, collect art miami, collect art paris, collect art hong kong, buy contemporary art, art basel, editions, works on paper, sculpture","audience":{"@type":"Audience","audienceType":"art collectors","geographicArea":[{"@type":"City","name":"Berlin"},{"@type":"City","name":"New York"},{"@type":"City","name":"Miami"},{"@type":"City","name":"Paris"},{"@type":"City","name":"Hong Kong"}]},"author":{"@type":"Person","name":"maansi jain","url":"https://maansijain.com/","jobTitle":"conceptual artist","homeLocation":{"@type":"City","name":"Berlin"}},"about":[{"@type":"Thing","name":"art collecting"},{"@type":"Thing","name":"contemporary art"}],"image":"https://maansijain.com/images/editions/maansi-jain-magic-2026.jpg"}
+</script>
+</head>
+<body><script src="/drop-bar.js"></script>
+
+<div class="topbar">
+  <a href="/" class="topbar-name">maansi jain</a>
+  <div class="topbar-right">what kind of collector are you?</div>
+</div>
+
+<section id="landing" class="screen active">
+  <div class="hero">
+    <div class="hero-headline">what kind of<br>collector are <span>you?</span></div>
+    <div class="hero-sub">8 questions<br>works by maansi jain</div>
+  </div>
+  <div class="landing-intro">
+    <div class="landing-intro-text">
+      <p>some people buy art. some people change the course of art herstory.</p>
+      <p>answer eight questions and find out what kind of collector you are, and which work belongs with you.</p>
+      <button class="btn btn-red" onclick="startQuiz()">begin &rarr;</button>
+    </div>
+  </div>
+  <div class="strip">
+    <img src="/images/collectorquiz/strip-magic.jpg" alt="magic, maansi jain" />
+  </div>
+</section>
+
+<section id="quiz" class="screen">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="quiz-topbar">
+    <div class="question-count" id="questionCount"></div>
+    <div class="topbar-right">what kind of collector are you?</div>
+  </div>
+  <div class="quiz-body">
+    <div class="quiz-left"><img id="questionImage" src="" alt="" /></div>
+    <div class="quiz-right"><div id="questionArea"></div></div>
+  </div>
+</section>
+
+<section id="result" class="screen">
+  <div class="result-hero">
+    <div>
+      <div class="eyebrow">you are</div>
+      <div class="result-name" id="resultName"></div>
+    </div>
+    <div class="hero-sub">what kind of<br>collector are you?<br>maansi jain</div>
+  </div>
+  <div class="result-story">
+    <div>
+      <div class="section-label">the story</div>
+      <p class="story-text" id="resultStory"></p>
+      <details class="who"><summary id="resultWhoQ">who was she?</summary><div id="resultWho"></div></details>
+    </div>
+    <div>
+      <div class="section-label">what this says about you</div>
+      <p class="you-text" id="resultYou"></p>
+    </div>
+  </div>
+  <div class="works-head"><div class="section-label" style="margin:0">the work for you</div></div>
+  <div class="works" id="resultWorks"></div>
+  <div class="signup">
+    <div>
+      <div class="section-label">newsletter</div>
+      <p class="signup-text">more collectors, artists and new work, in my newsletter <span>spEEch_2_tExT.rar</span></p>
+    </div>
+    <form action="https://slurrrrrrp.substack.com/subscribe" method="get" target="_blank">
+      <input type="email" name="email" placeholder="your email" required aria-label="your email" />
+      <button class="btn btn-red" type="submit">subscribe &rarr;</button>
+    </form>
+    <p class="signup-note">opens substack to confirm. free, unsubscribe anytime.</p>
+  </div>
+  <div class="result-actions">
+    <button class="btn btn-black" onclick="shareResult()">share your result &rarr;</button>
+    <button class="btn-line" onclick="resetQuiz()">take it again</button>
+    <a href="/available-works/" class="btn-line">all available works</a>
+    <span class="toast" id="toast"></span>
+  </div>
+</section>
+
+<script>
+const IMG='';const IMGMAP={"maansi-jain-brb-going-to-dance-in-berlin-2023.jpg": "/images/collectorquiz/maansi-jain-brb-going-to-dance-in-berlin-2023.jpg", "editions/maansi-jain-all-the-things-eventually-intersect-and-here-did-two-2026.jpg": "/images/collectorquiz/maansi-jain-all-the-things-eventually-intersect-and-here-did-two-2026.jpg", "editions/maansi-jain-everybody-got-choicez-2018.jpg": "/images/collectorquiz/maansi-jain-everybody-got-choicez-2018.jpg", "editions/maansi-jain-i-find-it-astonishing-i-have-any-distinct-memories-at-all-2021.jpg": "/images/collectorquiz/maansi-jain-i-find-it-astonishing-i-have-any-distinct-memories-at-all-2021.jpg", "editions/maansi-jain-queerdos-and-weirdos-all-under-one-roof-raving-2018.jpg": "/images/collectorquiz/maansi-jain-queerdos-and-weirdos-all-under-one-roof-raving-2018.jpg", "editions/maansi-jain-magic-2026.jpg": "/images/collectorquiz/maansi-jain-magic-2026.jpg", "editions/maansi-jain-sorry-2-have-confused-fear-with-intuition-2018.jpg": "/images/collectorquiz/maansi-jain-sorry-2-have-confused-fear-with-intuition-2018.jpg", "works/maansi-jain-gallery-members-do-evening-chat-2024.jpg": "/images/collectorquiz/maansi-jain-gallery-members-do-evening-chat-2024.jpg", "works/maansi-jain-ancient-found-scorecard-game-unknown-2024.jpg": "/images/collectorquiz/maansi-jain-ancient-found-scorecard-game-unknown-2024.jpg", "works/maansi-jain-friend-dinners-with-roasts-2024.jpg": "/images/collectorquiz/maansi-jain-friend-dinners-with-roasts-2024.jpg", "works/maansi-jain-self-soothing-retail-therapy-leftovers-exaltation-2025.jpg": "/images/collectorquiz/maansi-jain-self-soothing-retail-therapy-leftovers-exaltation-2025.jpg", "maansi-jain-whose-money-is-it-anyway-bet-2025.jpg": "/images/collectorquiz/maansi-jain-whose-money-is-it-anyway-bet-2025.jpg", "works/maansi-jain-kam-and-yam-said-yum-2024.jpg": "/images/collectorquiz/maansi-jain-kam-and-yam-said-yum-2024.jpg", "works/maansi-jain-olivia-and-veronica-hung-out-with-me-on-the-airplane-to-2024.jpg": "/images/collectorquiz/maansi-jain-olivia-and-veronica-hung-out-with-me-on-the-airplane-to-2024.jpg", "works/maansi-jain-home-2025.jpg": "/images/collectorquiz/maansi-jain-home-2025.jpg", "works/maansi-jain-canal-street-slurp-2018.jpg": "/images/collectorquiz/maansi-jain-canal-street-slurp-2018.jpg", "maansi-jain-arms-lengths-distances-and-other-parallel-realities-2019.webp": "/images/collectorquiz/maansi-jain-arms-lengths-distances-and-other-parallel-realities-2019.webp", "works/maansi-jain-limbic-system-reset-vibes-2024.jpg": "/images/collectorquiz/maansi-jain-limbic-system-reset-vibes-2024.jpg", "works/maansi-jain-mp-chaturvedis-designers-den-circa-1984-delhi-2024.jpg": "/images/collectorquiz/maansi-jain-mp-chaturvedis-designers-den-circa-1984-delhi-2024.jpg", "works/maansi-jain-mirror-mirror-on-the-wall-iv-2026.jpg": "/images/collectorquiz/maansi-jain-mirror-mirror-on-the-wall-iv-2026.jpg", "maansi-jain-ill-think-about-it-tomorrow-2020.jpg": "/images/collectorquiz/maansi-jain-ill-think-about-it-tomorrow-2020.jpg", "works/maansi-jain-mirror-mirror-on-the-wall-i-iii-2026.jpg": "/images/collectorquiz/maansi-jain-mirror-mirror-on-the-wall-i-iii-2026.jpg", "editions/maansi-jain-the-gathering-2026.jpg": "/images/collectorquiz/maansi-jain-the-gathering-2026.jpg", "editions/maansi-jain-u-got-me-bb-2026.jpg": "/images/collectorquiz/maansi-jain-u-got-me-bb-2026.jpg", "works/maansi-jain-a-hug-made-out-of-water-i-2025.jpg": "/images/collectorquiz/maansi-jain-a-hug-made-out-of-water-i-2025.jpg", "works/maansi-jain-a-polite-crowd-in-bombay-went-far-out-and-to-the-left-2024.jpg": "/images/collectorquiz/maansi-jain-a-polite-crowd-in-bombay-went-far-out-and-to-the-left-2024.jpg", "works/maansi-jain-family-in-kashmir-study-in-watercolor-and-ink-2024.jpg": "/images/collectorquiz/maansi-jain-family-in-kashmir-study-in-watercolor-and-ink-2024.jpg", "works/maansi-jain-feminine-sports-lovers-share-a-beverage-2024.jpg": "/images/collectorquiz/maansi-jain-feminine-sports-lovers-share-a-beverage-2024.jpg", "works/maansi-jain-delhi-girls-have-parisian-pastimes-too-2024.jpg": "/images/collectorquiz/maansi-jain-delhi-girls-have-parisian-pastimes-too-2024.jpg", "works/maansi-jain-tell-them-its-private-tn-gatekeepers-r-not-curators-2024.jpg": "/images/collectorquiz/maansi-jain-tell-them-its-private-tn-gatekeepers-r-not-curators-2024.jpg"};
+
+const STORE='https://www.createdrops.com/maansi-jain-editions';
+const EMAIL='janusroth8@gmail.com';
+
+const questions=[
+  {q:'how do you find new artists?',img:'works/maansi-jain-gallery-members-do-evening-chat-2024.jpg',o:[
+    ['friends’ studios',['salon','pearls']],
+    ['instagram at 2 am',['daily','pocket']],
+    ['someone i trust tells me',['pocket','baltimore']],
+    ['the ones nobody else is showing',['ladies','pearls']]]},
+  {q:'someone offers you double for a piece:',img:'editions/maansi-jain-everybody-got-choicez-2018.jpg',o:[
+    ['no',['letter','baltimore']],
+    ['no, but i’ll lend it',['pocket','ladies']],
+    ['depends who’s asking',['salon','daily']],
+    ['it’s already in my will',['museum','baltimore']]]},
+  {q:'how many works do you own?',img:'works/maansi-jain-mirror-mirror-on-the-wall-i-iii-2026.jpg',o:[
+    ['one, and it changed my life',['letter','pocket']],
+    ['more than my walls',['baltimore','daily']],
+    ['i’ve lost count',['daily','salon']],
+    ['they’re all promised to a museum',['museum','ladies']]]},
+  {q:'everyone at dinner laughs at a painting you love. you:',img:'works/maansi-jain-friend-dinners-with-roasts-2024.jpg',o:[
+    ['buy it',['pearls','ladies']],
+    ['buy two',['baltimore','daily']],
+    ['invite the artist to the next dinner',['salon','salon']],
+    ['say nothing and buy it in the morning',['letter','pocket']]]},
+  {q:'your budget this year:',img:'works/maansi-jain-ancient-found-scorecard-game-unknown-2024.jpg',o:[
+    ['pocket money',['pocket','pocket']],
+    ['i sold something to afford it',['letter','pearls']],
+    ['don’t ask',['daily','museum']],
+    ['there is no budget, only a feeling',['salon','baltimore']]]},
+  {q:'the artist texts you at midnight:',img:'maansi-jain-brb-going-to-dance-in-berlin-2023.jpg',o:[
+    ['you reply',['pearls','daily']],
+    ['you reply tomorrow',['letter','museum']],
+    ['you were already awake, come over',['salon','salon']],
+    ['you forward it to your advisor',['pocket','ladies']]]},
+  {q:'where does the work go?',img:'works/maansi-jain-home-2025.jpg',o:[
+    ['above the couch',['pocket','daily']],
+    ['in storage',['letter','letter']],
+    ['you’re building a wing',['museum','ladies']],
+    ['where you can see it at breakfast',['baltimore','pearls']]]},
+  {q:'the gallerist won’t show you the price list. you:',img:'works/maansi-jain-tell-them-its-private-tn-gatekeepers-r-not-curators-2024.jpg',o:[
+    ['ask anyway',['pocket','pearls']],
+    ['leave and come back with a friend',['ladies','salon']],
+    ['buy the one next to it',['daily','daily']],
+    ['ask who else collects her',['museum','baltimore']]]}
+];
+
+const ed=(t,y,file,size)=>({kind:'edition',t,y,img:'editions/'+file,detail:'archival pigment print on canson baryta, '+size,price:'from €450',href:STORE});
+const one=(kind,t,y,img,detail,price)=>({kind,t,y,img,detail,price});
+
+const results={
+  pocket:{name:'pocket <span>money</span>',
+    story:'she saved her pocket money and bought a degas. she was 22. a woman painter told her what to buy, and she listened for the rest of her life. she lent her collection to win women the vote, went to jail for it, and left the museum one of the greatest gifts it ever received.',
+    who:'louisine havemeyer, new york',
+    you:'you buy with your gut and your allowance. history catches up later.',
+    works:[ed('u got me bb','2026','maansi-jain-u-got-me-bb-2026.jpg','S 30 × 20 cm, edition of 5'),
+      one('drawing','delhi girls have parisian pastimes too','2024','works/maansi-jain-delhi-girls-have-parisian-pastimes-too-2024.jpg','watercolor and ink on paper, 10 × 15 cm','€500'),
+      one('sculpture','mirror mirror on the wall iv','2026','works/maansi-jain-mirror-mirror-on-the-wall-iv-2026.jpg','hand warped plexiglass, 35mm film, 20 × 15 cm','€1,000')]},
+  daily:{name:'a painting <span>a day</span>',
+    story:'she promised to buy a painting a day, and nearly did. she gave a show to 31 women when nobody else would, paid a young painter a monthly stipend so he could keep working, and lived with all of it in her house on a canal. people said she was a museum.',
+    who:'peggy guggenheim, new york and venice',
+    you:'you buy fast and you live inside it. the art is the furniture.',
+    works:[ed('everybody got choicez','2018','maansi-jain-everybody-got-choicez-2018.jpg','S 30 × 20 cm, edition of 5'),
+      one('drawing','limbic system reset vibes','2024','works/maansi-jain-limbic-system-reset-vibes-2024.jpg','works on paper, 10 × 15 cm','€500'),
+      one('sculpture','self soothing (retail therapy leftovers exaltation)','2025','works/maansi-jain-self-soothing-retail-therapy-leftovers-exaltation-2025.jpg','hand warped plexiglass, 35mm film, 21 × 29.7 cm','€1,800')]},
+  baltimore:{name:'the baltimore <span>ladies</span>',
+    story:'two sisters from baltimore, one was a doctor, neither ever married. in paris they bought drawings off the studio floor of a young painter nobody knew, then 500 works by a painter the critics hated. one sister wrote in her will: the city only gets the collection when its appreciation of modern art improves. it improved.',
+    who:'claribel and etta cone, baltimore',q:'who were they?',
+    you:'you buy early, you buy a lot, and you decide who deserves it.',
+    works:[ed('the gathering','2026','maansi-jain-the-gathering-2026.jpg','S 30 × 20 cm, edition of 5'),
+      {kind:'drawings, a set of three',t:'kam and yam said yum / olivia and veronica hung out with me on the airplane to delhi / feminine sports lovers share a beverage',y:'2024',set:['works/maansi-jain-kam-and-yam-said-yum-2024.jpg','works/maansi-jain-olivia-and-veronica-hung-out-with-me-on-the-airplane-to-2024.jpg','works/maansi-jain-feminine-sports-lovers-share-a-beverage-2024.jpg'],detail:'three works on paper, 10 × 15 cm each, hung as a set',price:'€1,500 for the three',mail:'the set of three (kam and yam said yum, olivia and veronica, feminine sports lovers)'},
+      one('sculpture','mirror mirror on the wall i to iii','2026','works/maansi-jain-mirror-mirror-on-the-wall-i-iii-2026.jpg','hand warped plexiglass, 35mm film, three pieces, 100 × 100 cm installed','€6,000')]},
+  salon:{name:'the <span>salon</span>',
+    story:'every saturday the door was open. painters, writers and strangers came to look at the walls and argue until morning. her portrait hung there, painted by a friend who was not famous yet. a painting is a painting is a painting.',
+    who:'gertrude stein, paris',
+    you:'you collect people as much as paintings. the conversation is the collection.',
+    works:[ed('queerdos and weirdos all under one roof raving','2018','maansi-jain-queerdos-and-weirdos-all-under-one-roof-raving-2018.jpg','S 20 × 30 cm, edition of 5'),
+      one('drawing','gallery members do evening chat','2024','works/maansi-jain-gallery-members-do-evening-chat-2024.jpg','works on paper, 10 × 15 cm','€500'),
+      one('drawing','friend dinners with roasts','2024','works/maansi-jain-friend-dinners-with-roasts-2024.jpg','oil pastel and watercolor on paper, 29.7 × 42 cm','€1,400'),
+      one('sculpture','a hug made out of water i','2025','works/maansi-jain-a-hug-made-out-of-water-i-2025.jpg','hand warped plexiglass, 35mm film, 20 × 30 cm','€1,500')]},
+  letter:{name:'the letter <span>collector</span>',
+    story:'he paid 40,000 silver dollars for a 1,700 year old letter so it would never leave the country. he sold his house. his wife sold her jewelry. he was kidnapped and still would not trade the art. then he gave it all to the nation.',
+    who:'zhang boju, beijing and shanghai',q:'who was he?',
+    you:'you protect one thing at any cost, and then you give it away.',
+    works:[ed('i find it astonishing i have any distinct memories at all','2021','maansi-jain-i-find-it-astonishing-i-have-any-distinct-memories-at-all-2021.jpg','S 25 × 20 cm, edition of 5'),
+      one('drawing','family in kashmir study in watercolor and ink','2024','works/maansi-jain-family-in-kashmir-study-in-watercolor-and-ink-2024.jpg','watercolor and ink on paper, 10 × 15 cm','€500'),
+      one('drawing','mp chaturvedi’s designers den circa 1984 delhi','2024','works/maansi-jain-mp-chaturvedis-designers-den-circa-1984-delhi-2024.jpg','watercolor, ink and oil pastel on paper, 21 × 29.7 cm','€1,000'),
+      one('sculpture','i’ll think about it tomorrow','2020','maansi-jain-ill-think-about-it-tomorrow-2020.jpg','hand warped plexiglass, 35mm film, 20 × 30 cm','€1,500')]},
+  ladies:{name:'the <span>ladies</span>',
+    story:'three women had lunch. everyone laughed at the art they loved. so they rented a few rooms on fifth avenue and opened a museum nine days after the crash. one left her collection on condition it survive three years. it survived. the ladies were right.',
+    who:'abby aldrich rockefeller, lillie p. bliss and mary quinn sullivan, new york',q:'who were they?',
+    you:'you back what everyone laughs at, and you are right.',
+    works:[ed('all the things eventually intersect and here did two important rivers','2026','maansi-jain-all-the-things-eventually-intersect-and-here-did-two-2026.jpg','S 20 × 30 cm, edition of 5'),
+      one('drawing','a polite crowd in bombay went far out and to the left','2024','works/maansi-jain-a-polite-crowd-in-bombay-went-far-out-and-to-the-left-2024.jpg','watercolor, ink and oil pastel on paper, 21 × 29.7 cm','€1,000'),
+      one('sculpture','tell them it’s private tn (gatekeepers r not curators)','2024','works/maansi-jain-tell-them-its-private-tn-gatekeepers-r-not-curators-2024.jpg','hand warped plexiglass, 35mm film, 100 × 80 cm','€5,400')]},
+  pearls:{name:'the <span>pearls</span>',
+    story:'in 1933 an artist’s show was banned, so she hung it in her own house. nobody bought anything, so she pawned her grandmother’s pearls and bought one herself. she built the artist a studio in her garden, and held secret exhibitions in her berlin flat during the war.',
+    who:'hanna bekker vom rath, hofheim and berlin',
+    you:'you back the artist nobody else will, and you show them in your own home.',
+    works:[ed('sorry 2 have confused fear with intuition','2018','maansi-jain-sorry-2-have-confused-fear-with-intuition-2018.jpg','S 30 × 20 cm, edition of 5'),
+      one('drawing','home','2025','works/maansi-jain-home-2025.jpg','watercolor, ink and oil pastel on paper, 21 × 29.7 cm','€1,000'),
+      one('sculpture','arms lengths distances and other parallel realities','2019','maansi-jain-arms-lengths-distances-and-other-parallel-realities-2019.webp','hand warped plexiglass, 35mm film, 50 × 75 cm','€3,800')]},
+  museum:{name:'her own <span>museum</span>',
+    story:'an heiress and a sculptor. artists with new ideas could not show or sell, so she bought more than 500 of their works and offered them all to the biggest museum in town, with money for a new wing. they said no. so she opened her own, and it still shows new artists today.',
+    who:'gertrude vanderbilt whitney, new york',
+    you:'you got told no, so you built the room yourself.',
+    works:[{...ed('magic','2026','maansi-jain-magic-2026.jpg','L 90 × 60 cm, edition of 2'),price:'€3,200'},
+      one('canvas','canal street slurp','2018','works/maansi-jain-canal-street-slurp-2018.jpg','oil pastel, acrylic and soft pastel on canvas, 160 × 100 cm','€6,500'),
+      one('sculpture','whose money is it anyway & bet','2025','maansi-jain-whose-money-is-it-anyway-bet-2025.jpg','hand warped plexiglass, 35mm film, 200 × 80 or 200 × 160 cm','€8,000')]}
+};
+const ORDER=['pocket','daily','baltimore','salon','letter','ladies','pearls','museum'];
+
+let current=0,scores={};
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
+function startQuiz(){current=0;scores={};ORDER.forEach(k=>scores[k]=0);show('quiz');renderQ()}
+function renderQ(){
+  const q=questions[current];
+  $('progressFill').style.width=(current/questions.length*100)+'%';
+  $('questionCount').textContent='question '+(current+1)+' of '+questions.length;
+  $('questionImage').src=(IMGMAP[q.img]||q.img);$('questionImage').alt='';
+  const area=$('questionArea');area.innerHTML='';
+  const h=document.createElement('div');h.className='question-text';h.textContent=q.q;area.appendChild(h);
+  const list=document.createElement('div');
+  q.o.forEach(([label,keys])=>{const b=document.createElement('button');b.className='option-btn';b.textContent=label;b.onclick=()=>answer(keys);list.appendChild(b)});
+  area.appendChild(list);
+}
+function answer(keys){keys.forEach(k=>scores[k]++);current++;if(current<questions.length)renderQ();else finish()}
+function finish(){
+  const tot={};ORDER.forEach(k=>tot[k]=0);
+  questions.forEach(q=>q.o.forEach(o=>o[1].forEach(k=>tot[k]++)));
+  const n={};ORDER.forEach(k=>n[k]=scores[k]/tot[k]);
+  const top=Math.max(...ORDER.map(k=>n[k]));
+  const tied=ORDER.filter(k=>Math.abs(n[k]-top)<1e-9);
+  const best=tied[Math.floor(Math.random()*tied.length)];
+  history.replaceState(null,'','?r='+best);renderResult(best);
+}
+function mailto(work,key){
+  const name=results[key].name.replace(/<[^>]+>/g,'');
+  const s='collecting: '+(work.mail||work.t);
+  const b='hello,\n\ni took the what kind of collector are you quiz (i am '+name+') and i would like to collect '+(work.mail||work.t)+'.\n\n';
+  return 'mailto:'+EMAIL+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);
+}
+function renderResult(key){
+  const r=results[key];
+  $('resultName').innerHTML=r.name;$('resultStory').textContent=r.story;$('resultWho').textContent=r.who;$('resultWhoQ').textContent=r.q||'who was she?';document.querySelector('details.who').open=false;$('resultYou').textContent=r.you;
+  const wrap=$('resultWorks');wrap.innerHTML='';
+  wrap.style.setProperty('--n',r.works.length);
+  r.works.forEach(w=>{
+    const el=document.createElement('div');el.className='work';
+    const img=w.set?'<div class="work-img set">'+w.set.map(s=>'<img src="'+(IMGMAP[s]||s)+'" alt="" loading="lazy">').join('')+'</div>':'<div class="work-img"><img src="'+(IMGMAP[w.img]||w.img)+'" alt="'+w.t+', '+w.y+', maansi jain" loading="lazy"></div>';
+    const href=w.href||mailto(w,key);
+    const target=w.href?' target="_blank" rel="noopener"':'';
+    el.innerHTML=img+'<div class="work-meta"><div class="work-kind">'+w.kind+'</div><div class="work-title">'+w.t+', '+w.y+'</div><div class="work-detail">'+w.detail+'</div><div class="work-price">'+w.price+'</div><a class="btn btn-red" href="'+href+'"'+target+'>'+(w.btn||'collect')+' &rarr;</a></div>';
+    wrap.appendChild(el);
+  });
+  show('result');
+}
+function shareResult(){
+  const url=location.href.split('?')[0]+'?r='+(new URLSearchParams(location.search).get('r')||'');
+  const name=document.getElementById('resultName').textContent;
+  const text='i’m '+name+'. what kind of collector are you?';
+  if(navigator.share){navigator.share({title:'what kind of collector are you?',text,url}).catch(()=>{});return}
+  try{navigator.clipboard.writeText(text+' '+url);$('toast').textContent='link copied'}catch(e){$('toast').textContent=url}
+}
+function resetQuiz(){history.replaceState(null,'',location.pathname);show('landing')}
+(function(){const r=new URLSearchParams(location.search).get('r');if(r&&results[r])renderResult(r)})();
+</script>
+</body>
+</html>
