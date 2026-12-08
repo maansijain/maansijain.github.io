@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
+if (/const gaEnabled = false/.test(fs.readFileSync(path.join(root,'analytics.js'),'utf8'))) { console.log('SKIP: Google Analytics is switched off (gaEnabled = false in analytics.js).'); process.exit(0); }
 (async () => {
  const server = http.createServer((req, res) => {
   let file = path.join(root, new URL(req.url, 'http://localhost').pathname);

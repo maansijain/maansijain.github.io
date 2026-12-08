@@ -12,6 +12,12 @@
 })();
 (() => {
   'use strict';
+  /* Google Analytics + consent banner switched OFF (Dec 2026): German law (§25 TDDDG)
+     requires opt-in consent for GA, and the opt-in banner was removed. Nothing below runs,
+     Google is never contacted and no banner shows. To bring it back, set this to true —
+     see ANALYTICS.md. */
+  const gaEnabled = false;
+  if (!gaEnabled) return;
   const id = 'G-5XNQZ1897M';
   const key = 'mj-analytics-consent-v2';
   const lifetime = 180 * 86400000;

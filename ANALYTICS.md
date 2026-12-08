@@ -1,5 +1,13 @@
 # Website analytics
 
+> **Status (8 Dec 2026): Google Analytics and its consent banner are switched OFF.** Only GoatCounter (cookie-free, no banner) is counting visits.
+> The GA code is kept in `analytics.js` behind `const gaEnabled = false;`. To bring it back: set it to `true`, remove the "currently switched off" paragraph from `analytics-privacy.html`, and run `tests/analytics.cjs`.
+>
+> **Why it's off:** in Germany, §25 TDDDG (and the DSK/Berlin data protection authority position) requires opt-in consent before Google Analytics runs — opt-out is not allowed, even cookieless/Consent Mode setups. Few visitors opted in via the banner, so GA recorded almost nothing.
+>
+> **Re-enable (with the banner) if the law changes** — e.g. an analytics/audience-measurement consent exemption in the EU ePrivacy/Digital Omnibus reforms or an amendment to §25 TDDDG that covers Google Analytics — or if Maansi decides she wants GA data again with the opt-in banner.
+
+
 Measurement ID: `G-5XNQZ1897M`. Shared `analytics.js` and `analytics.css` run on all HTML pages. Google loads only after opt-in; no tracking requests are deliberately sent before consent. Preferences last 180 days. Storage failure falls back to per-page consent.
 
 ## Google Analytics account setup
