@@ -36,6 +36,12 @@ a { color: inherit; text-decoration: none; }
 .col-desc { font-size: 13px; line-height: 1.7; color: #444; flex: 1; margin-bottom: 36px; max-width: 360px; }
 .col-btn { display: inline-block; background: #111; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 13px 22px; align-self: flex-start; transition: background 0.15s ease; }
 .col-btn:hover { background: #e8321a; }
+.pf-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #aaa; margin-bottom: 10px; }
+.pf-list { list-style: none; margin-bottom: 36px; border-top: 1px solid #e8e8e8; }
+.pf-list a { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #e8e8e8; font-size: 13px; }
+.pf-list a:hover { color: #e8321a; }
+.pf-go { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; white-space: nowrap; }
+.col-desc { flex: 0 !important; }
 footer { padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; }
 .footer-left { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #aaa; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 28px; }
@@ -74,21 +80,30 @@ footer { padding: 20px 40px; display: flex; justify-content: space-between; alig
 
 <div class="grid">
 
-  <div class="col">
-    <div class="col-num">01</div>
-    <div class="col-title"><a href="mailto:janusroth8@gmail.com" tabindex="-1">Art<br>Commissions</a></div>
+  <div class="col" id="art">
+    <div class="col-title"><a href="mailto:janusroth8@gmail.com?subject=art%20commission" tabindex="-1">Commission<br>Art</a></div>
     <p class="col-desc">
-      bespoke art commissions. Original conceptual works. Performance, text, sculpture, mixed media et al.
+      original conceptual works made for you. performance, text, sculpture, photography, works on paper and installation.
     </p>
-    <a class="col-btn" href="mailto:janusroth8@gmail.com" aria-label="Commission or collect conceptual art by maansi jain, Berlin">Collect &rarr;</a>
+    <div class="pf-label">portfolios</div>
+    <ul class="pf-list">
+      <li><a href="https://docs.google.com/document/d/1FhqQR9uAUv3ncUhb1txwOXGZWRMMoNCHGYNDG8Xe8Zs/edit?usp=drivesdk" target="_blank" rel="noopener"><span>contemporary art herstory, 2026</span><span class="pf-go">view &rarr;</span></a></li>
+      <li><a href="/assets/portfolios/maansi-jain-ancient-art-herstory-2020.pdf" target="_blank" rel="noopener"><span>ancient art herstory, 2020</span><span class="pf-go">pdf &rarr;</span></a></li>
+    </ul>
+    <a class="col-btn" href="mailto:janusroth8@gmail.com?subject=art%20commission" aria-label="Enquire about commissioning conceptual art by maansi jain, Berlin">Enquire &rarr;</a>
   </div>
 
-  <div class="col">
-    <div class="col-num">02</div>
-    <div class="col-title"><a href="https://tally.so/r/XxZz0Y" target="_blank" rel="noopener" tabindex="-1">Photography<br>Services</a></div>
+  <div class="col" id="photography">
+    <div class="col-title"><a href="https://tally.so/r/XxZz0Y" target="_blank" rel="noopener" tabindex="-1">Commission<br>Photography</a></div>
     <p class="col-desc">
-      Photography services for editorial, event, and commercial clients in Berlin and beyond.
+      fashion, still life, editorial and event photography in berlin and beyond.
     </p>
+    <div class="pf-label">portfolios</div>
+    <ul class="pf-list">
+      <li><a href="https://drive.google.com/file/d/1NyO8JJZ1vlGUKPAaJ9vRKgTlGGPXXvPK/view" target="_blank" rel="noopener"><span>fashion &amp; still life</span><span class="pf-go">pdf &rarr;</span></a></li>
+      <li><a href="https://canva.link/lpnj17b37errqpj" target="_blank" rel="noopener"><span>events, tl;dr</span><span class="pf-go">pdf &rarr;</span></a></li>
+      <li><a href="https://drive.google.com/file/d/1vxlF_UEmjLnT586ec73Ax3-ST6V0AaFa/view" target="_blank" rel="noopener"><span>events, extended cut</span><span class="pf-go">pdf &rarr;</span></a></li>
+    </ul>
     <a class="col-btn" href="https://tally.so/r/XxZz0Y" target="_blank" rel="noopener">Book a shoot &rarr;</a>
   </div>
 
@@ -101,7 +116,7 @@ footer { padding: 20px 40px; display: flex; justify-content: space-between; alig
     <a href="/commission/">Commission</a>
     <a href="/cv">CV</a>
     <a href="https://www.instagram.com/slurrrrrrrp_/" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://tally.so/r/XxZz0Y" target="_blank" rel="noopener" style="white-space:nowrap;">Photo Services</a>
+    <a href="/commission/#photography" style="white-space:nowrap;">Photo Services</a>
     <a href="mailto:janusroth8@gmail.com">Contact</a>
   </div>
 </footer>
