@@ -335,6 +335,20 @@ margin: 0 auto;
 .xp-line { padding: 14px 20px; }
 }
 
+/* ── UPCOMING ── */
+.upcoming { border-bottom: 1px solid #111; padding: 48px 40px 52px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+.up-label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #aaa; margin-bottom: 18px; }
+.up-when { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 10px; }
+.up-sub { font-size: 13px; line-height: 1.6; color: #555; margin: 0 0 24px; }
+.up-img { position: relative; display: block; max-width: 460px; justify-self: end; width: 100%; }
+.up-img img { display: block; width: 100%; height: auto; }
+.up-img::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(to right, transparent 0 calc(12.5% - 1px), rgba(255,255,255,.6) calc(12.5% - 1px) 12.5%), repeating-linear-gradient(to bottom, transparent 0 calc(8.333% - 1px), rgba(255,255,255,.6) calc(8.333% - 1px) 8.333%); }
+@media (max-width: 800px) {
+.upcoming { grid-template-columns: 1fr; gap: 24px; padding: 36px 20px; align-items: start; }
+.upcoming .up-img { order: -1; justify-self: start; max-width: none; }
+}
+
 /* ── PRESS SECTION ── */
 .press {
 border-bottom: 1px solid #111;
@@ -502,6 +516,16 @@ footer { padding: 18px 20px; flex-direction: column; gap: 12px; align-items: fle
   <a href="/cv" aria-label="view maansi jain's CV"><img src="images/maansi-jain-whose-money-is-it-anyway-bet-2025.jpg" alt="whose money is it anyway &amp; bet, 2025 — diptych by maansi jain" width="1200" height="638"></a>
 </div>
 <div class="photo-caption" style="padding: 12px 40px; font-size: 11px; letter-spacing: 0.08em; color: #aaa; border-bottom: 1px solid #111;"><em>whose money is it anyway</em> &amp; <em>bet</em>, 2025</div>
+<section class="upcoming" aria-label="upcoming: you're the prize at van hofen">
+  <div>
+    <p class="up-label">Upcoming</p>
+    <h2 class="wm-title"><a href="/vanhofen/" tabindex="-1">You're the<br><span>prize</span></a></h2>
+    <p class="up-when">Sat Dec 19 2026 · van Hofen, Berlin</p>
+    <p class="up-sub">brunch 9 am to 4 pm. the tables 6 to 11 pm.<br>one image, 96 squares, ten winners.</p>
+    <a class="col-btn" href="/vanhofen/">Place your bets &rarr;</a>
+  </div>
+  <a class="up-img" href="/vanhofen/" aria-label="you're the prize at van hofen"><img src="images/van-hofen/maansi-jain-arms-lengths-distances-square.jpg" alt="arms length distances and other parallel realities, cut into 96 squares, by maansi jain" width="1200" height="1200" loading="lazy"></a>
+</section>
 <section class="wm-drop" aria-label="warp mafia editions">
   <div>
     <h2 class="wm-title"><a href="/available-works/#editions" tabindex="-1">Warp Mafia<br><span>is now live</span></a></h2>

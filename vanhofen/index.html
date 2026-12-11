@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>you're the prize | maansi jain at van hofen, sat dec 19 2026</title>
+<meta name="description" content="faites vos jeux. maansi jain at van hofen, Berlin Neukölln. sat dec 19 2026. brunch 9 am to 4 pm, the tables 6 to 11 pm. one image, 96 squares, ten winners.">
+<meta name="author" content="maansi jain">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://maansijain.com/vanhofen/">
+<meta property="og:url" content="https://maansijain.com/vanhofen/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="you're the prize | maansi jain at van hofen">
+<meta property="og:description" content="faites vos jeux. sat dec 19 2026, van hofen, Berlin. brunch 9 to 4, the tables 6 to 11 pm.">
+<meta property="og:image" content="https://maansijain.com/images/van-hofen/maansi-jain-arms-lengths-distances-square.jpg">
+<meta property="og:image:alt" content="arms length distances and other parallel realities by maansi jain">
+<meta property="og:site_name" content="maansi jain">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@slurrrrrrrp_">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ExhibitionEvent",
+  "name": "you're the prize: maansi jain at van hofen",
+  "description": "arms length distances and other parallel realities, cut into 96 A4 sheets on the white wall at van hofen. every drink gets a free raffle ticket; ten squares to win.",
+  "startDate": "2026-12-19T09:00:00+01:00",
+  "endDate": "2026-12-19T23:00:00+01:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "image": "https://maansijain.com/images/van-hofen/maansi-jain-arms-lengths-distances-square.jpg",
+  "url": "https://maansijain.com/vanhofen/",
+  "location": {
+    "@type": "Place",
+    "name": "van Hofen",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Hobrechtstraße 66",
+      "postalCode": "12047",
+      "addressLocality": "Berlin",
+      "addressCountry": "DE"
+    }
+  },
+  "performer": { "@id": "https://maansijain.com/#person" },
+  "organizer": { "@type": "Person", "@id": "https://maansijain.com/#person", "name": "maansi jain", "url": "https://maansijain.com" }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/analytics.css">
+<script defer src="/analytics.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+/* van hofen show page. art direction follows the show memes:
+   felt green, cream type, one red word, casino bulb frames. */
+:root {
+  --felt: #4f6040;
+  --felt-dark: #435236;
+  --cream: #f2eee2;
+  --red: #e8321a;
+  --ink: #111;
+  --img: url('/images/van-hofen/maansi-jain-arms-lengths-distances-square.jpg');
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { background: var(--felt); }
+body {
+  background: var(--felt);
+  color: var(--cream);
+  font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+a { color: inherit; text-decoration: none; }
+.red { color: var(--red); }
+.label { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+
+/* ── bulb frames: two dotted layers blinking out of step = marquee chase ── */
+.bulbs { position: relative; }
+.bulbs::before, .bulbs::after {
+  content: ''; position: absolute; inset: var(--bi, 14px); pointer-events: none; z-index: 2;
+  --d: var(--bs, 46px); --r: var(--br, 5px);
+  background-image:
+    radial-gradient(circle, var(--cream) 0 var(--r), transparent calc(var(--r) + 1px)),
+    radial-gradient(circle, var(--cream) 0 var(--r), transparent calc(var(--r) + 1px)),
+    radial-gradient(circle, var(--cream) 0 var(--r), transparent calc(var(--r) + 1px)),
+    radial-gradient(circle, var(--cream) 0 var(--r), transparent calc(var(--r) + 1px));
+  background-size: var(--d) var(--d);
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  background-position: 0 calc(var(--d) / -2 + var(--r)), 0 calc(100% + var(--d) / 2 - var(--r)), calc(var(--d) / -2 + var(--r)) 0, calc(100% + var(--d) / 2 - var(--r)) 0;
+  filter: drop-shadow(0 0 4px rgba(255, 236, 190, 0.85));
+}
+.bulbs::after {
+  background-position: calc(var(--d) / 2) calc(var(--d) / -2 + var(--r)), calc(var(--d) / 2) calc(100% + var(--d) / 2 - var(--r)), calc(var(--d) / -2 + var(--r)) calc(var(--d) / 2), calc(100% + var(--d) / 2 - var(--r)) calc(var(--d) / 2);
+  animation: chase 0.9s steps(1) infinite;
+}
+.bulbs::before { animation: chase 0.9s steps(1) infinite reverse; }
+@keyframes chase { 0% { opacity: 1; } 50% { opacity: 0.18; } }
+
+/* ── top bar ── */
+.topbar { margin: 0 clamp(20px, 5vw, 60px); padding: 30px 0 16px; border-bottom: 2px solid var(--cream); display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+.topbar .label { font-size: clamp(13px, 1.6vw, 22px); letter-spacing: 0.14em; }
+.topbar a:hover { color: var(--red); }
+
+/* ── hero ── */
+.hero { margin: clamp(24px, 4vw, 48px) clamp(10px, 3vw, 40px) 0; padding: clamp(46px, 6vw, 80px) clamp(30px, 5vw, 70px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 70px); align-items: end; }
+.hero-title { font-size: clamp(64px, 12vw, 176px); font-weight: 700; line-height: 0.88; letter-spacing: -0.035em; text-transform: uppercase; margin: 16px 0 28px; }
+.hero-title .red { display: inline-block; animation: flicker 3.2s 0.4s 1 both; }
+@keyframes flicker { 0%, 8%, 12%, 30%, 34% { opacity: 1; } 10%, 32% { opacity: 0.15; } 0% { opacity: 0; } }
+.hero-copy { font-size: clamp(15px, 1.4vw, 18px); line-height: 1.55; max-width: 420px; }
+.slate { border-top: 2px solid var(--cream); }
+.slate-date { font-size: clamp(40px, 5.4vw, 76px); font-weight: 700; line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; padding: 20px 0 22px; }
+.slate-row { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--cream); padding: 13px 0; }
+.slate-row:last-of-type { border-bottom: 1px solid var(--cream); }
+.slate-place { margin-top: 18px; font-size: 14px; line-height: 1.6; }
+.slate-place a { border-bottom: 1px solid var(--cream); }
+.slate-place a:hover { color: var(--red); border-color: var(--red); }
+
+/* ── tickets ── */
+.tickets { margin-top: 26px; display: grid; gap: 14px; }
+.tickets[hidden], .soon[hidden] { display: none; }
+.ticket { display: grid; grid-template-columns: 1fr auto; background: var(--cream); color: var(--ink); transition: transform 0.18s ease, background 0.18s; }
+.ticket:hover { transform: rotate(-1.2deg) scale(1.02); }
+.ticket:hover .ticket-name { color: var(--red); }
+.ticket-main { padding: 16px 20px 15px; }
+.ticket-main > span { display: block; }
+.ticket-name { font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; margin: 8px 0 6px; transition: color 0.18s; }
+.ticket-note { font-size: 13px; }
+.ticket-stub { border-left: 2px dotted var(--ink); padding: 14px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.ticket-stub b { font-size: 26px; line-height: 1; letter-spacing: -0.02em; }
+.ticket-stub .label { font-size: 10px; }
+.soon { margin-top: 26px; border: 2px dashed var(--cream); padding: 16px 20px; font-size: 14px; line-height: 1.6; }
+.soon .label { display: block; margin-bottom: 4px; }
+
+/* ── the table of cards ── */
+.deal { overflow-x: clip; padding: clamp(70px, 9vw, 120px) clamp(20px, 5vw, 60px) 40px; }
+.deal-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; border-bottom: 2px solid var(--cream); padding-bottom: 16px; max-width: 1180px; margin: 0 auto; }
+.deal-title { font-size: clamp(40px, 6vw, 84px); font-weight: 700; line-height: 0.9; letter-spacing: -0.03em; text-transform: uppercase; }
+.deal-btn { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); background: var(--cream); border: 0; padding: 13px 20px; cursor: pointer; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+.deal-btn:hover { background: var(--red); color: var(--cream); }
+.deal-hint { max-width: 1180px; margin: 12px auto 0; font-size: 13px; opacity: 0.8; }
+
+.table { position: relative; max-width: 1180px; margin: 30px auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 44px) clamp(14px, 2.4vw, 36px); padding: 20px 0 30px; perspective: 1600px; }
+.slot { position: relative; }
+.card {
+  --tx: 0px; --ty: 0px; --rot: 0deg;
+  position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; cursor: zoom-in;
+  transform: translate(var(--tx), var(--ty)) rotate(var(--rot));
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(.2,.8,.2,1);
+  border: 0; background: none; padding: 0; color: inherit; font: inherit; text-align: left;
+}
+.card:hover { z-index: 5; }
+.card:hover .face { box-shadow: 0 22px 50px rgba(0,0,0,.45); }
+.card:focus-visible { outline: 3px solid var(--red); outline-offset: 6px; }
+.flipper { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.75s cubic-bezier(.2,.8,.2,1); }
+.card.in-deck { transform: translate(var(--fx), var(--fy)) rotate(var(--frot)); transition: none; }
+.card.in-deck .flipper { transform: rotateY(180deg); transition: none; }
+.card.no-anim, .card.no-anim .flipper { transition: none; }
+.face { container-type: inline-size; position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--felt); box-shadow: 0 10px 28px rgba(0,0,0,.35); overflow: hidden; transition: box-shadow 0.2s; }
+.back { transform: rotateY(180deg); background: var(--felt-dark); }
+.card.flash .front::after { content: ''; position: absolute; inset: 0; background: #fffbea; animation: flash 0.5s ease-out forwards; z-index: 9; pointer-events: none; }
+@keyframes flash { from { opacity: 0.85; } to { opacity: 0; } }
+
+/* ── a meme, rebuilt. 1cqw = 10.8px of the 1080 wide original ── */
+.m { position: absolute; inset: 0; padding: 5.6cqw 5.6cqw 0; display: flex; flex-direction: column; color: var(--cream); --bs: 4.26cqw; --br: 0.55cqw; --bi: 1.6cqw; }
+.m-bar { display: flex; justify-content: space-between; font-size: 2.4cqw; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding-bottom: 1.4cqw; border-bottom: 0.2cqw solid var(--cream); }
+.m-title { font-size: 10.6cqw; font-weight: 700; line-height: 0.92; letter-spacing: -0.03em; text-transform: uppercase; margin-top: 6.6cqw; }
+.m-title.xl { font-size: 14cqw; line-height: 0.95; }
+.m-kicker { font-size: 2.4cqw; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 13cqw; }
+.m-body { font-size: 2.85cqw; line-height: 1.45; }
+.m-foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 2.4cqw; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 2cqw 0 5.6cqw; }
+.m-split { display: grid; grid-template-columns: 64cqw 1fr; gap: 3cqw; margin-top: 6cqw; align-items: start; }
+.m-split .m-body { font-size: 3.1cqw; }
+.m-split .m-body p + p { margin-top: 3cqw; }
+
+/* the image as a grid of a4 sheets: 8 across, 12 down = 96 */
+.sheet { position: relative; aspect-ratio: 1; background: var(--img) center / cover; border: 0.15cqw solid var(--cream); }
+.sheet.lines::before { content: ''; position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(to right, transparent 0 calc(12.5% - 1px), rgba(255,255,255,.55) calc(12.5% - 1px) 12.5%),
+    repeating-linear-gradient(to bottom, transparent 0 calc(8.333% - 1px), rgba(255,255,255,.55) calc(8.333% - 1px) 8.333%); }
+.cols { position: absolute; left: 0; right: 0; top: 0.4cqw; display: grid; grid-template-columns: repeat(8, 1fr); font-size: 1.5cqw; color: #fff; text-align: center; font-weight: 700; z-index: 1; }
+.chip { position: absolute; width: 4.6cqw; height: 4.6cqw; border-radius: 50%; background: var(--red); border: 0.5cqw dashed #fff; display: grid; place-items: center; font-size: 1.4cqw; font-weight: 800; color: #fff; transform: translate(-50%, -50%); left: 43.75%; top: 54.2%; animation: chip 2.4s ease-in-out infinite; z-index: 2; }
+@keyframes chip { 0%, 100% { transform: translate(-50%, -50%) rotate(0); } 50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.12); } }
+.win { position: absolute; width: 12.5%; height: 8.333%; outline: 0.32cqw solid var(--red); outline-offset: -0.16cqw; opacity: 0; animation: draw 10s infinite; }
+@keyframes draw { 0% { opacity: 0; } 4%, 94% { opacity: 1; } 100% { opacity: 0; } }
+.pieces { position: relative; aspect-ratio: 52 / 55; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(12, 1fr); background: #f8f6ef; border: 0.15cqw solid var(--cream); }
+.pieces i { background-image: var(--img); background-size: 800% 1200%; transition: opacity 0.5s; }
+.pieces i.gone { opacity: 0; }
+
+/* slot machine */
+.slot-m { display: flex; align-items: center; gap: 1.6cqw; margin-top: 4.6cqw; }
+.reels { flex: 1; border: 0.3cqw solid var(--cream); padding: 1.6cqw; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6cqw; }
+.reel { aspect-ratio: 0.54; overflow: hidden; background: #fff; position: relative; }
+.strip { position: absolute; left: 0; right: 0; top: 0; }
+.strip img { display: block; width: 100%; aspect-ratio: 0.54; object-fit: cover; }
+.lever { width: 4cqw; align-self: stretch; position: relative; cursor: pointer; border: 0; background: none; padding: 0; }
+.lever::before { content: ''; position: absolute; left: 50%; top: 10%; bottom: 22%; width: 0.6cqw; transform: translateX(-50%); background: var(--cream); transform-origin: bottom; transition: transform 0.25s; }
+.lever::after { content: ''; position: absolute; left: 50%; top: 6%; width: 3.6cqw; height: 3.6cqw; border-radius: 50%; background: var(--red); transform: translateX(-50%); transition: top 0.25s; }
+.lever.pulled::after { top: 60%; }
+.lever.pulled::before { transform: translateX(-50%) scaleY(0.2); }
+.lever span { position: absolute; left: 0; right: 0; bottom: 14%; height: 4cqw; border: 0.3cqw solid var(--cream); }
+
+.diptych { display: grid; grid-template-columns: 1fr 1fr; gap: 1cqw; margin-top: 8cqw; }
+.diptych span { display: block; aspect-ratio: 600 / 638; background: url('/images/maansi-jain-whose-money-is-it-anyway-bet-2025.jpg') left center / 200% auto no-repeat; }
+.diptych span + span { background-position: right center; }
+
+.ticket-m { background: var(--cream); color: var(--ink); display: grid; grid-template-columns: 1fr 22cqw; margin-top: 12cqw; }
+.ticket-m > span:first-child { display: block; padding: 5cqw 4.2cqw 4.4cqw; }
+.ticket-m .t-big { font-size: 7.4cqw; font-weight: 800; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; margin: 4cqw 0 4.6cqw; }
+.ticket-m .t-stub { padding: 2cqw; border-left: 0.3cqw dotted var(--ink); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.ticket-m .t-num { font-size: 8.4cqw; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.photo { margin-top: 5.4cqw; aspect-ratio: 960 / 640; background: url('/images/van-hofen/maansi-jain-the-artist-is-in.jpg') center / cover; }
+
+/* card back */
+.back-in { position: absolute; inset: 0; --bs: 4.26cqw; --br: 0.55cqw; --bi: 1.6cqw; display: grid; place-items: center;
+  background: repeating-linear-gradient(45deg, transparent 0 2.4cqw, rgba(242,238,226,.08) 2.4cqw 2.8cqw), repeating-linear-gradient(-45deg, transparent 0 2.4cqw, rgba(242,238,226,.08) 2.4cqw 2.8cqw); }
+.back-in .pip { width: 16cqw; height: 16cqw; background: var(--red); transform: rotate(45deg); }
+.back-in .label { position: absolute; bottom: 9cqw; font-size: 2.6cqw; }
+.back-in .label.top { top: 9cqw; bottom: auto; }
+
+/* ── finale ── */
+.prize { padding: clamp(60px, 8vw, 110px) clamp(20px, 5vw, 60px) clamp(40px, 6vw, 80px); max-width: 1300px; margin: 0 auto; }
+.prize-title { font-size: clamp(56px, 11.5vw, 170px); font-weight: 700; line-height: 0.88; letter-spacing: -0.035em; text-transform: uppercase; color: var(--red); }
+.prize-strip { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 30px; font-size: clamp(14px, 2vw, 26px); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.prize-copy { margin-top: 34px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; border-top: 2px solid var(--cream); padding-top: 22px; font-size: 15px; line-height: 1.6; }
+.prize-copy .label { display: block; margin-bottom: 8px; }
+.prize-copy a { border-bottom: 1px solid var(--cream); }
+.prize-copy a:hover { color: var(--red); border-color: var(--red); }
+
+footer { margin: 0 clamp(20px, 5vw, 60px); padding: 20px 0 34px; border-top: 1px solid rgba(242,238,226,.5); display: flex; justify-content: space-between; gap: 16px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; }
+footer a:hover { color: var(--red); }
+
+/* ── lightbox ── */
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(36, 46, 28, 0.92); display: grid; place-items: center; padding: 20px; cursor: zoom-out; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.lb.open { opacity: 1; pointer-events: auto; }
+.lb-card { position: relative; width: min(92vw, 72vh); aspect-ratio: 4 / 5; box-shadow: 0 30px 80px rgba(0,0,0,.5); background: var(--felt); transform: scale(.9) rotate(-3deg); transition: transform 0.35s cubic-bezier(.2,.8,.2,1); }
+.lb.open .lb-card { transform: none; }
+.lb-close { position: absolute; top: 18px; right: 22px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream); background: none; border: 0; cursor: pointer; }
+
+@media (max-width: 980px) {
+  .hero { grid-template-columns: 1fr; align-items: start; }
+  .table { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prize-copy { grid-template-columns: 1fr; gap: 18px; }
+}
+@media (max-width: 620px) {
+  .hero { --bs: 34px; --br: 4px; --bi: 10px; padding: 50px 30px 44px; }
+  .table { grid-template-columns: 1fr; max-width: 420px; gap: 30px; }
+  .deal-head { flex-direction: column; align-items: flex-start; }
+  .ticket-stub { padding: 12px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="label" href="/">maansi jain</a>
+  <span class="label">van hofen</span>
+</header>
+
+<section class="hero bulbs" aria-label="faites vos jeux">
+  <div>
+    <p class="label">save the date</p>
+    <h1 class="hero-title">Faites<br>vos<br><span class="red">jeux</span></h1>
+    <p class="hero-copy">place your bets.<br>arms length distances and other parallel realities, one night only.</p>
+  </div>
+  <div>
+    <div class="slate">
+      <p class="slate-date">Sat Dec 19<br>2026</p>
+      <p class="slate-row label"><span>brunch</span><span>9 am to 4 pm</span></p>
+      <p class="slate-row label"><span>the tables</span><span>6 to 11 pm</span></p>
+    </div>
+    <p class="slate-place">van Hofen, <a href="https://www.google.com/maps/search/?api=1&amp;query=van+Hofen+Hobrechtstra%C3%9Fe+66+12047+Berlin" target="_blank" rel="noopener">Hobrechtstraße 66, 12047 Berlin</a><br>dress code: whatever you'd wear to win a fortune.</p>
+
+    <!-- Tickets on resmio (checked 11 Dec 2026: both show Sat 19 Dec, 18:00 to 23:00).
+         To hide them again: set TICKETS_LIVE = false in the script at the bottom of this page. -->
+    <div class="tickets" id="tickets" hidden>
+      <a class="ticket" href="https://app.resmio.com/t/7o6" target="_blank" rel="noopener">
+        <span class="ticket-main"><span class="label">van hofen · sat dec 19</span><span class="ticket-name">rsvp</span><span class="ticket-note">free. a welcome drink and your first raffle ticket.</span></span>
+        <span class="ticket-stub"><span class="label">no.</span><b>019</b></span>
+      </a>
+      <a class="ticket" href="https://app.resmio.com/t/7o5" target="_blank" rel="noopener">
+        <span class="ticket-main"><span class="label">van hofen · sat dec 19</span><span class="ticket-name">high <span class="red">rollers</span></span><span class="ticket-note">€7. the entry raffle, with a welcome drink.</span></span>
+        <span class="ticket-stub"><span class="label">no.</span><b>096</b></span>
+      </a>
+    </div>
+    <p class="soon" id="soon" hidden><span class="label">tickets open soon</span>every drink gets a free raffle ticket. or sign up to the newsletter at the door.</p>
+    <p class="slate-place" style="margin-top:14px">every drink at the bar gets you another raffle ticket.</p>
+  </div>
+</section>
+
+<section class="deal" aria-labelledby="deal-title">
+  <div class="deal-head">
+    <h2 class="deal-title" id="deal-title">The rules<br>of the <span class="red">house</span></h2>
+    <button class="deal-btn" type="button" id="redeal">deal again</button>
+  </div>
+  <p class="deal-hint">five rules. one wall. ten winners. tap a card to pick it up.</p>
+
+  <div class="table" id="table">
+
+    <!-- 1. rules of the house -->
+    <div class="slot"><button class="card" type="button" aria-label="the rules of the house"><span class="flipper">
+      <span class="face front"><span class="m bulbs">
+        <span class="m-bar"><span>maansi jain</span><span>van hofen</span></span>
+        <span class="m-kicker" style="margin-top:20cqw">how the night works</span>
+        <span class="m-title xl" style="margin-top:2.4cqw">The rules<br>of the<br><span class="red">house</span></span>
+        <span class="m-body" style="margin-top:5cqw">five rules. one wall. ten winners.<br>arms length distances and other parallel realities.</span>
+        <span class="m-foot"><span>sat dec 19 2026</span><span>6 to 11 pm</span></span>
+      </span></span>
+      <span class="face back"></span>
+    </span></button></div>
+
+    <!-- 2. rule 1 -->
+    <div class="slot"><button class="card" type="button" aria-label="rule 1: one image, 96 squares"><span class="flipper">
+      <span class="face front"><span class="m">
+        <span class="m-bar"><span>rule 1</span><span>the white wall</span></span>
+        <span class="m-title">One image<br><span class="red">96 squares</span></span>
+        <span class="m-split">
+          <span class="sheet lines"></span>
+          <span class="m-body"><p>arms length distances and other parallel realities, cut into 96 a4 sheets.</p><p>floor to ceiling on the white wall.</p></span>
+        </span>
+        <span class="m-foot"><span>sat dec 19</span><span>van hofen</span></span>
+      </span></span>
+      <span class="face back"></span>
+    </span></button></div>
+
+    <!-- 3. a drink = a ticket -->
+    <div class="slot"><button class="card" type="button" aria-label="a drink equals a ticket"><span class="flipper">
+      <span class="face front"><span class="m bulbs">
+        <span class="m-bar"><span>maansi jain</span><span>van hofen</span></span>
+        <span class="m-title xl">A drink<br>= a <span class="red">ticket</span></span>
+        <span class="ticket-m">
+          <span><span class="m-bar" style="border:0;padding:0;font-size:2.3cqw">van hofen · sat dec 19</span><span class="t-big" style="display:block">Raffle<br>ticket</span><span class="m-body" style="font-size:2.2cqw">arms length distances and other parallel realities</span></span>
+          <span class="t-stub"><span class="m-bar" style="border:0;padding:0;font-size:2.2cqw">no.</span><span class="t-num">019</span></span>
+        </span>
+        <span class="m-body" style="margin-top:5cqw;font-size:3.1cqw">every drink gets a free raffle ticket.<br>or sign up to the newsletter at the door.</span>
+        <span class="m-foot"><span>sat dec 19 2026</span><span>6 to 11 pm</span></span>
+      </span></span>
+      <span class="face back"></span>
+    </span></button></div>
+
+    <!-- 4. pick your square -->
+    <div class="slot"><button class="card" type="button" aria-label="pick your square"><span class="flipper">
+      <span class="face front"><span class="m">
+        <span class="m-bar"><span>maansi jain</span><span>the white wall</span></span>
+        <span class="m-title">Pick your<br><span class="red">square</span></span>
+        <span class="m-split">
+          <span class="sheet lines"><span class="cols"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></span><span class="chip">€35</span></span>
+          <span class="m-body"><p>96 sheets. one image.</p><p>every square a signed one of one.</p><p><b>d7</b> could be yours.</p><p>every drink gets a free raffle ticket. up to 10 winners.</p></span>
+        </span>
+        <span class="m-foot"><span>sat dec 19</span><span>van hofen</span></span>
+      </span></span>
+      <span class="face back"></span>
+    </span></button></div>
+
+    <!-- 5. rule 4 -->
+    <div class="slot"><button class="card" type="button" aria-label="rule 4: ten squares to win"><span class="flipper">
+      <span class="face front"><span class="m">
+        <span class="m-bar"><span>rule 4</span><span>the draw</span></span>
+        <span class="m-title"><span class="red">10</span> squares<br>to win</span>
+        <span class="m-split">
+          <span class="sheet lines" data-wins></span>
+          <span class="m-body"><p>ten coordinates are drawn through the night.</p><p>if yours comes up, take your square off the wall.</p></span>
+        </span>
+        <span class="m-foot"><span>sat dec 19</span><span>van hofen</span></span>
+      </span></span>
+      <span class="face back"></span>
+    </span></button></div>
+
+    <!-- 6. rule 5 -->
+    <div class="slot"><button class="card" type="button" aria-label="rule 5: the house comes down"><span class="flipper">
+      <span class="face front"><span class="m bulbs">
+        <span class="m-bar"><span>rule 5</span><span>last call</span></span>
+        <span class="m-title">The house<br><span class="red">comes down</span></span>
+        <span class="m-split" style="grid-template-columns:48cqw 1fr">
+          <span class="pieces" data-pieces></span>
+          <span class="m-body"><p>at the end of the night, every square goes home with someone.</p><p>the image leaves the wall in pieces.</p></span>
+        </span>
+        <span class="m-foot"><span>sat dec 19 2026</span><span>van hofen</span></span>
+      </span></span>
+      <span class="face back"></span>
+    </span></button></div>
+
+    <!-- 7. jackpot -->
+    <div class="slot"><button class="card" type="button" aria-label="jackpot: three of a kind"><span class="flipper">
+      <span class="face front"><span class="m">
+        <span class="m-bar"><span>maansi jain</span><span>van hofen</span></span>
+        <span class="m-title xl">Jack<span class="red">pot</span></span>
+        <span class="slot-m" data-slot>
+          <span class="reels"><span class="reel"><span class="strip"></span></span><span class="reel"><span class="strip"></span></span><span class="reel"><span class="strip"></span></span></span>
+          <span class="lever" role="presentation"><span></span></span>
+        </span>
+        <span class="m-body" style="margin-top:4.6cqw">tomatoluv. i'll think about it tomorrow.<br>arms length distances.<br>three of a kind, on the walls at van hofen.</span>
+        <span class="m-foot"><span>sat dec 19</span><span>6 to 11 pm</span></span>
+      </span></span>
+      <span class="face back"></span>
+    </span></button></div>
+
+    <!-- 8. whose money is it anyway & bet -->
+    <div class="slot"><button class="card" type="button" aria-label="whose money is it anyway and bet, 2025"><span class="flipper">
+      <span class="face front"><span class="m">
+        <span class="m-bar"><span>maansi jain</span><span>biarritz</span></span>
+        <span class="m-title">Whose money<br>is it anyway<br><span class="red">&amp; bet</span></span>
+        <span class="diptych"><span></span><span></span></span>
+        <span class="m-body" style="margin-top:auto;padding-top:4cqw">whose money is it anyway &amp; bet, 2025.<br>warped sculptures of the casino in biarritz.</span>
+        <span class="m-foot"><span>on the green wall</span><span>dec 19</span></span>
+      </span></span>
+      <span class="face back"></span>
+    </span></button></div>
+
+    <!-- 9. the artist is in -->
+    <div class="slot"><button class="card" type="button" aria-label="the artist is in"><span class="flipper">
+      <span class="face front"><span class="m bulbs">
+        <span class="m-bar"><span>maansi jain</span><span>van hofen</span></span>
+        <span class="m-title xl" style="margin-top:5cqw">The artist<br>is <span class="red">in</span></span>
+        <span class="photo" role="img" aria-label="maansi jain on a red sofa"></span>
+        <span class="m-body" style="margin-top:4cqw;font-size:3.1cqw">maansi jain, at the table from 6.</span>
+        <span class="m-foot"><span>sat dec 19</span><span>6 to 11 pm</span></span>
+      </span></span>
+      <span class="face back"></span>
+    </span></button></div>
+
+  </div>
+</section>
+
+<section class="prize" aria-label="you're the prize">
+  <h2 class="prize-title">You're the prize</h2>
+  <div class="prize-strip"><span>Sat Dec 19 2026</span><span>Brunch 9 to 4 · Tables 6 to 11 pm</span></div>
+  <div class="prize-copy">
+    <p><span class="label">the wall</span>one image, 96 squares. every square a signed one of one.</p>
+    <p><span class="label">the draw</span>every drink gets a free raffle ticket. ten coordinates are drawn through the night.</p>
+    <p><span class="label">the place</span>van Hofen<br><a href="https://www.google.com/maps/search/?api=1&amp;query=van+Hofen+Hobrechtstra%C3%9Fe+66+12047+Berlin" target="_blank" rel="noopener">Hobrechtstraße 66, 12047 Berlin</a></p>
+  </div>
+</section>
+
+<footer>
+  <a href="/">&larr; maansijain.com</a>
+  <a href="https://www.instagram.com/slurrrrrrrp_/" target="_blank" rel="noopener">instagram</a>
+</footer>
+
+<div class="lb" id="lb" aria-hidden="true">
+  <button class="lb-close" type="button">close</button>
+  <div class="lb-card" id="lb-card"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── TICKETS: flip to true once van Hofen has fixed the date on resmio ── */
+  var TICKETS_LIVE = true;
+  if (TICKETS_LIVE) {
+    document.getElementById('tickets').hidden = false;
+    document.getElementById('soon').hidden = true;
+  }
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var table = document.getElementById('table');
+  var cards = Array.prototype.slice.call(table.querySelectorAll('.card'));
+
+  /* card backs */
+  cards.forEach(function (c) {
+    c.querySelector('.back').innerHTML = '<span class="back-in bulbs"><span class="label top">faites vos jeux</span><span class="pip"></span><span class="label">van hofen</span></span>';
+  });
+
+  /* ── widgets inside the memes (run on table cards and on the lightbox copy) ── */
+  var WINS = [[1,2],[5,1],[7,3],[3,4],[6,5],[0,6],[4,8],[2,9],[7,10],[1,11]];
+  var REEL = ['/images/editions/maansi-jain-tomatoluv-in-long-beach-2018.jpg',
+              '/images/maansi-jain-ill-think-about-it-tomorrow-2020.jpg',
+              '/images/van-hofen/maansi-jain-arms-lengths-distances-square.jpg'];
+  var timers = [];
+  var lbTimers = null;
+
+  function setup(root) {
+    root.querySelectorAll('[data-wins]').forEach(function (el) {
+      el.innerHTML = '';
+      WINS.forEach(function (w, i) {
+        var s = document.createElement('i');
+        s.className = 'win';
+        s.style.left = (w[0] * 12.5) + '%';
+        s.style.top = (w[1] * 100 / 12) + '%';
+        s.style.animationDelay = (i * 0.8) + 's';
+        el.appendChild(s);
+      });
+    });
+    root.querySelectorAll('[data-pieces]').forEach(function (el) {
+      el.innerHTML = '';
+      for (var r = 0; r < 12; r++) for (var c = 0; c < 8; c++) {
+        var p = document.createElement('i');
+        p.style.backgroundPosition = (c / 7 * 100) + '% ' + (r / 11 * 100) + '%';
+        if (Math.random() < 0.45) p.className = 'gone';
+        el.appendChild(p);
+      }
+      if (reduce) return;
+      var cells = el.children;
+      timers.push(setInterval(function () {
+        cells[Math.floor(Math.random() * cells.length)].classList.toggle('gone');
+      }, 260));
+    });
+    root.querySelectorAll('[data-slot]').forEach(function (el) {
+      var strips = el.querySelectorAll('.strip');
+      strips.forEach(function (s, i) {
+        var html = '';
+        for (var k = 0; k < 7; k++) html += '<img src="' + REEL[(k + i) % 3] + '" alt="" loading="lazy">';
+        s.innerHTML = html;
+      });
+      var lever = el.querySelector('.lever');
+      function spin() {
+        lever.classList.add('pulled');
+        setTimeout(function () { lever.classList.remove('pulled'); }, 350);
+        strips.forEach(function (s, i) {
+          var h = s.firstChild.offsetHeight || 1;
+          var land = [0, 1, 2][i];               /* three of a kind: tomatoluv / tomorrow / arms length */
+          var startIdx = (land + 3 - (i % 3)) % 3; /* strip i starts at REEL[i] */
+          var steps = 6 + startIdx;               /* land on the right picture after two laps */
+          s.style.transition = 'none';
+          s.style.transform = 'translateY(0)';
+          void s.offsetHeight;
+          s.style.transition = reduce ? 'none' : 'transform ' + (1.1 + i * 0.35) + 's cubic-bezier(.15,.7,.25,1)';
+          s.style.transform = 'translateY(' + (-h * steps) + 'px)';
+        });
+      }
+      el.spin = spin;
+      lever.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); spin(); });
+    });
+  }
+  setup(table);
+
+  /* ── dealing ── */
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function layout() {
+    cards.forEach(function (c) {
+      c.style.setProperty('--rot', rand(-7, 7).toFixed(1) + 'deg');
+      c.style.setProperty('--tx', rand(-14, 14).toFixed(0) + 'px');
+      c.style.setProperty('--ty', rand(-12, 16).toFixed(0) + 'px');
+    });
+  }
+
+  function toDeck(c) {
+    var t = table.getBoundingClientRect(), r = c.getBoundingClientRect();
+    var narrow = window.innerWidth < 620;
+    var fx = narrow ? (Math.random() < 0.5 ? -1 : 1) * window.innerWidth : (t.left + t.width / 2) - (r.left + r.width / 2);
+    var fy = narrow ? -120 : (t.top - 260) - r.top;
+    c.style.setProperty('--fx', fx.toFixed(0) + 'px');
+    c.style.setProperty('--fy', fy.toFixed(0) + 'px');
+    c.style.setProperty('--frot', rand(-30, 30).toFixed(0) + 'deg');
+    c.classList.add('in-deck');
+  }
+
+  var queue = [], busy = false;
+  function pump() {
+    if (busy || !queue.length) return;
+    busy = true;
+    var c = queue.shift();
+    void c.offsetHeight;
+    c.classList.remove('in-deck');
+    setTimeout(function () {
+      c.classList.add('flash');
+      setTimeout(function () { c.classList.remove('flash'); }, 520);
+      var s = c.querySelector('[data-slot]');
+      if (s && s.spin) s.spin();
+    }, 560);
+    setTimeout(function () { busy = false; pump(); }, 150);
+  }
+  function deal(c) { queue.push(c); pump(); }
+
+  layout();
+  if (reduce || !('IntersectionObserver' in window)) {
+    /* everything already on the table */
+  } else {
+    cards.forEach(toDeck);
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { io.unobserve(e.target); deal(e.target.querySelector('.card')); }
+      });
+    }, { threshold: 0.25 });
+    table.querySelectorAll('.slot').forEach(function (s) { io.observe(s); });
+  }
+
+  document.getElementById('redeal').addEventListener('click', function () {
+    queue = []; busy = false;
+    layout();
+    if (reduce) return;
+    cards.forEach(toDeck);
+    cards.slice().sort(function () { return Math.random() - 0.5; }).forEach(deal);
+  });
+
+  /* ── pick a card up ── */
+  var lb = document.getElementById('lb'), lbCard = document.getElementById('lb-card'), lastCard = null;
+  function open(c) {
+    if (c.classList.contains('in-deck')) return;
+    lastCard = c;
+    lbCard.innerHTML = '';
+    var copy = c.querySelector('.front').cloneNode(true);
+    copy.style.boxShadow = 'none';
+    lbCard.appendChild(copy);
+    var before = timers.length;
+    setup(lbCard);
+    lbTimers = timers.splice(before);
+    var s = lbCard.querySelector('[data-slot]');
+    if (s) setTimeout(s.spin, 250);
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    lb.querySelector('.lb-close').focus();
+  }
+  function close() {
+    lb.classList.remove('open');
+    if (lbTimers) { lbTimers.forEach(clearInterval); lbTimers = null; }
+    lb.setAttribute('aria-hidden', 'true');
+    if (lastCard) lastCard.focus();
+  }
+  cards.forEach(function (c) { c.addEventListener('click', function () { open(c); }); });
+  lb.addEventListener('click', function (e) {
+    if (e.target.closest('.lever')) return;
+    close();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
+})();
+</script>
+</body>
+</html>
