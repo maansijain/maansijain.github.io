@@ -12,6 +12,39 @@
 })();
 (() => {
   'use strict';
+  /* "Collect" clicks: counts every click from this site to the creativehub/createdrops store
+     as a GoatCounter event, labelled with the ad (utm_content) and campaign that brought the
+     visitor. Cookie-free like the rest of GoatCounter: the ad label lives in sessionStorage for
+     this browser tab only and is never sent anywhere except as part of the event name. */
+  const key = 'mj-ad-source';
+  let source = null;
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get('utm_source') || q.get('utm_content')) {
+      source = [q.get('utm_source') || 'unknown', q.get('utm_campaign') || 'none', q.get('utm_content') || 'none']
+        .map(s => s.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40)).join('/');
+      sessionStorage.setItem(key, source);
+    } else {
+      source = sessionStorage.getItem(key);
+    }
+  } catch (_) { /* Storage unavailable: count the click without an ad label. */ }
+  const isStore = (a) => /(^|\.)createdrops\.com$|(^|\.)creativehub\.io$/.test(a.hostname);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !isStore(a)) return;
+    const page = location.pathname.replace(/\/$/, '') || '/home';
+    const product = new URLSearchParams(a.search).get('product') || 'store';
+    const path = 'collect-click' + page + '/' + product.replace('maansi-jain-warp-mafia-editions-', '') + '/' + (source || 'organic');
+    const send = () => { try { window.goatcounter.count({ path, title: 'collect click', event: true }); } catch (_) {} };
+    const sameTab = !a.target || a.target === '_self';
+    if (!window.goatcounter || !window.goatcounter.count || !sameTab || e.ctrlKey || e.metaKey || e.shiftKey) { send(); return; }
+    e.preventDefault();
+    send();
+    setTimeout(() => { location.href = a.href; }, 200);
+  });
+})();
+(() => {
+  'use strict';
   /* Google Analytics + consent banner switched OFF (Dec 2026): German law (§25 TDDDG)
      requires opt-in consent for GA, and the opt-in banner was removed. Nothing below runs,
      Google is never contacted and no banner shows. To bring it back, set this to true —

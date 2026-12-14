@@ -39,3 +39,13 @@ Account setup and real Google event receipt are still unverified. Enhanced measu
 ## GoatCounter
 
 Cookie-free visit counter for every visitor (no consent needed). Loaded by `analytics.js` for all pages that include it. Dashboard: https://maansijain.goatcounter.com (site code `maansijain`).
+
+## Store ("collect") click events (Dec 2026)
+
+`analytics.js` sends a GoatCounter event for every click from maansijain.com to createdrops.com or creativehub.io. The event path is
+`collect-click/<page>/<product or "store">/<utm_source>/<utm_campaign>/<utm_content>` (or `.../organic` with no ad tags).
+UTM tags from the landing URL are kept in sessionStorage for that tab only. No cookies, no consent banner needed.
+Find them in GoatCounter under events ("collect click").
+
+Ad landing links: `maansijain.com/warpmafia/?print=<slug>&utm_source=meta&utm_campaign=<name>&utm_content=<hookN>`.
+`print` puts that work first on the page and points "enter the store" at its createdrops product page.

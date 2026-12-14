@@ -70,5 +70,25 @@ footer { padding: 20px 40px; font-size: 11px; letter-spacing: 0.1em; text-transf
   </div>
 </section>
 <footer><span>maansi jain</span><span>checkout by creativehub</span></footer>
+<script>
+/* Ad landing: /warpmafia/?print=magic (or tomatoluv-in-long-beach, party-dawg …) puts that
+   print first in the strip and points "enter the store" straight at its product page. */
+(() => {
+  const slug = (new URLSearchParams(location.search).get('print') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+  if (!slug) return;
+  const img = document.querySelector('.strip img[src*="maansi-jain-' + slug + '-"]');
+  const strip = document.querySelector('.strip');
+  if (img) strip.prepend(img);
+  else {
+    const n = new Image();
+    n.onload = () => { n.alt = slug.replace(/-/g, ' ') + ', by maansi jain'; strip.prepend(n); strip.lastElementChild.remove(); };
+    const files = 'all-the-things-eventually-intersect-and-here-did-two-2026 brainwashing-the-youth-into-liking-vegetables-and-loving-2026 cat-allergies-2018 do-u-rly-meme-it-2018 everybody-got-choicez-2018 headless-homie-2017 i-find-it-astonishing-i-have-any-distinct-memories-at-all-2021 i-love-you-2018 magic-2026 party-dawg-2018 preamble-2020 queerdos-and-weirdos-all-under-one-roof-raving-2018 runway-ramo-2018 silent-disappointment-2018 six-months-ago-theyd-met-2018 sorry-2-have-confused-fear-with-intuition-2018 sorry-4-being-so-blind-2018 teen-dreams-2018 the-gathering-2026 tomatoluv-in-long-beach-2018 u-got-me-bb-2026 yeah-sure-who-hasnt-imagined-her-legs-2026'.split(' ');
+    const file = files.find(f => f.replace(/-\d{4}$/, '') === slug);
+    if (file) n.src = '/images/editions/maansi-jain-' + file + '.jpg';
+  }
+  const btn = document.querySelector('.cta a.btn[href*="createdrops"]');
+  if (btn) btn.href = 'https://www.createdrops.com/maansi-jain-editions?product=maansi-jain-warp-mafia-editions-' + slug;
+})();
+</script>
 </body>
 </html>
