@@ -342,7 +342,13 @@ margin: 0 auto;
 .up-sub { font-size: 13px; line-height: 1.6; color: #555; margin: 0 0 24px; }
 .up-img { position: relative; display: block; max-width: 460px; justify-self: end; width: 100%; }
 .up-img img { display: block; width: 100%; height: auto; }
-.up-img::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+.up-wall { display: grid; aspect-ratio: 1; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(12, 1fr); gap: 2px; padding: 2px; background: #fff; outline: 1px solid #eee; }
+.up-wall i { background-image: url('/images/van-hofen/maansi-jain-arms-lengths-distances-square.jpg'); background-size: 800% 1200%; transition: transform 0.9s cubic-bezier(.5,0,.75,0), opacity 0.9s; }
+.up-wall i.off { transform: translate(var(--ox), var(--oy)) rotate(var(--or)) scale(0.6); opacity: 0; }
+.up-wall i.back { transition: transform 0.5s ease-out, opacity 0.5s; }
+.upcoming { overflow: hidden; }
+
+.up-img::after { display: none; content: ''; position: absolute; inset: 0; pointer-events: none;
   background: repeating-linear-gradient(to right, transparent 0 calc(12.5% - 1px), rgba(255,255,255,.6) calc(12.5% - 1px) 12.5%), repeating-linear-gradient(to bottom, transparent 0 calc(8.333% - 1px), rgba(255,255,255,.6) calc(8.333% - 1px) 8.333%); }
 @media (max-width: 800px) {
 .upcoming { grid-template-columns: 1fr; gap: 24px; padding: 36px 20px; align-items: start; }
@@ -516,15 +522,47 @@ footer { padding: 18px 20px; flex-direction: column; gap: 12px; align-items: fle
   <a href="/cv" aria-label="view maansi jain's CV"><img src="images/maansi-jain-whose-money-is-it-anyway-bet-2025.jpg" alt="whose money is it anyway &amp; bet, 2025 — diptych by maansi jain" width="1200" height="638"></a>
 </div>
 <div class="photo-caption" style="padding: 12px 40px; font-size: 11px; letter-spacing: 0.08em; color: #aaa; border-bottom: 1px solid #111;"><em>whose money is it anyway</em> &amp; <em>bet</em>, 2025</div>
-<section class="upcoming" aria-label="upcoming: you're the prize at van hofen">
+<section class="upcoming" aria-label="currently on view: you're the prize at van hofen">
   <div>
-    <p class="up-label">Upcoming</p>
+    <p class="up-label">Currently on view</p>
     <h2 class="wm-title"><a href="/vanhofen/" tabindex="-1">You're the<br><span>prize</span></a></h2>
-    <p class="up-when">Sat Dec 19 2026 · van Hofen, Berlin</p>
-    <p class="up-sub">brunch 9 am to 4 pm. the tables 6 to 11 pm.<br>one image, 96 squares, ten winners.</p>
-    <a class="col-btn" href="/vanhofen/">Place your bets &rarr;</a>
+    <p class="up-when">Through Jan 12 2027 · van Hofen, Berlin</p>
+    <p class="up-sub">one image, 96 squares.<br>on view during van hofen opening hours.</p>
+    <a class="col-btn" href="/vanhofen/">See the show &rarr;</a>
   </div>
-  <a class="up-img" href="/vanhofen/" aria-label="you're the prize at van hofen"><img src="images/van-hofen/maansi-jain-arms-lengths-distances-square.jpg" alt="arms length distances and other parallel realities, cut into 96 squares, by maansi jain" width="1200" height="1200" loading="lazy"></a>
+  <a class="up-img" href="/vanhofen/" aria-label="you're the prize at van hofen: arms length distances and other parallel realities, 96 squares coming off the wall"><span class="up-wall" id="up-wall"></span></a>
+  <script>
+  /* the house comes down: 96 squares come off the wall one at a time, then the wall is hung again */
+  (function () {
+    var wall = document.getElementById('up-wall'); if (!wall) return;
+    var cells = [];
+    for (var r = 0; r < 12; r++) for (var c = 0; c < 8; c++) {
+      var i = document.createElement('i');
+      i.style.backgroundPosition = (c / 7 * 100) + '% ' + (r / 11 * 100) + '%';
+      i.style.setProperty('--ox', ((c - 3.5) * 14 + (Math.random() * 40 - 20)).toFixed(0) + 'px');
+      i.style.setProperty('--oy', (120 + Math.random() * 90).toFixed(0) + 'px');
+      i.style.setProperty('--or', (Math.random() * 60 - 30).toFixed(0) + 'deg');
+      wall.appendChild(i); cells.push(i);
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    var order, k, timer = null;
+    function shuffle() { order = cells.slice().sort(function () { return Math.random() - 0.5; }); k = -10; }
+    shuffle();
+    function tick() {
+      if (k < 0) { k++; return; }
+      if (k < order.length) { order[k].classList.remove('back'); order[k].classList.add('off'); k++; return; }
+      if (k < order.length + 12) { k++; return; }
+      cells.forEach(function (c, n) { setTimeout(function () { c.classList.add('back'); c.classList.remove('off'); }, n * 12); });
+      shuffle(); k = -40;
+    }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { if (!timer) timer = setInterval(tick, 110); }
+        else if (timer) { clearInterval(timer); timer = null; }
+      });
+    }, { threshold: 0.3 }).observe(wall);
+  })();
+  </script>
 </section>
 <section class="wm-drop" aria-label="warp mafia editions">
   <div>
