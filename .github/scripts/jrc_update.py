@@ -1,0 +1,124 @@
+"""Keeps maansijain.com/jresearchcenter/ in step with the J Research Center YouTube channel.
+
+Reads the channel's public feed. When a new full session (not a Short) is public and its
+description says "Protocol 005, The Inheritance of Scarcity, is a ...", the script
+  - saves the video's own YouTube thumbnail to jresearchcenter/covers/
+  - adds a card with the hook, title and protocol name, in protocol order
+  - removes that protocol from "future transmissions"
+Only Season 01 (protocols 001 to 030) is handled. Existing cards are never changed.
+Run by .github/workflows/jresearchcenter.yml. Standard library only.
+"""
+import html, json, os, re, sys, time, urllib.request
+import xml.etree.ElementTree as ET
+
+CHANNEL = 'UC-AAsjaGpmL6saw4FefYYyg'
+FEED = os.environ.get('JRC_FEED') or f'https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL}'
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'jresearchcenter'))
+PAGE = os.path.join(ROOT, 'index.html')
+STATE = os.path.join(ROOT, 'videos.json')
+NS = {'a': 'http://www.w3.org/2005/Atom', 'y': 'http://www.youtube.com/xml/schemas/2015', 'm': 'http://search.yahoo.com/mrss/'}
+
+
+def get(url, tries=4):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (maansijain.com page updater)', 'Accept-Language': 'en'})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read()
+        except Exception as e:
+            print(f'try {i + 1} failed for {url}: {e}')
+            if i == tries - 1:
+                raise
+            time.sleep(5 * (i + 1))
+
+
+def first_lower(s):
+    """page style is lowercase: lower the first letter of each sentence, but never the word I."""
+    return re.sub(r"(^|[.?!]\s+)([A-Z])(?=[a-z])", lambda m: m[1] + m[2].lower(), s)
+
+
+def sessions(feed):
+    """every public full session in the feed that names its protocol."""
+    for e in ET.fromstring(feed).findall('a:entry', NS):
+        vid = e.findtext('y:videoId', '', NS)
+        title = e.findtext('a:title', '', NS).strip()
+        link = e.find('a:link', NS)
+        text = ' '.join((e.findtext('m:group/m:description', '', NS) or '').split())
+        if not re.fullmatch(r'[\w-]{11}', vid) or (link is not None and '/shorts/' in link.get('href', '')):
+            continue
+        m = re.search(r'\bProtocol (\d{3}), ([^,]{3,80}), is an? ', text)
+        if not m or not 1 <= int(m[1]) <= 30:
+            print(f'skipped (no season 01 protocol in its description): {title}')
+            continue
+        # "A guided EFT tapping session for ... . HOOK. Protocol 005, ..."
+        before = text[:m.start()].strip()
+        hook = re.sub(r'^A guided EFT tapping session[^.?!]*[.?!]\s*', '', before)
+        if hook == before or len(hook) > 200:
+            hook = ''
+        yield {'n': m[1], 'id': vid, 'title': title.split(' | ')[0].strip(), 'name': m[2].strip(), 'hook': first_lower(hook)}
+
+
+def length(vid):
+    try:
+        m = re.search(rb'"lengthSeconds":"(\d+)"', get(f'https://www.youtube.com/watch?v={vid}', 1))
+        return f'{int(m[1]) // 60}:{int(m[1]) % 60:02d}' if m else ''
+    except Exception:
+        return ''
+
+
+def cover(vid, n):
+    for size in ('maxresdefault', 'hqdefault'):
+        try:
+            data = get(f'https://i.ytimg.com/vi/{vid}/{size}.jpg', 2)
+        except Exception:
+            continue
+        if data[:2] == b'\xff\xd8' and len(data) > 3000:
+            os.makedirs(os.path.join(ROOT, 'covers'), exist_ok=True)
+            with open(os.path.join(ROOT, 'covers', f'{n}.jpg'), 'wb') as f:
+                f.write(data)
+            return True
+    return False
+
+
+def card(v, time_):
+    t = html.escape(re.sub(r'\b(?!(?:EFT|I)\b)\w+', lambda m: m[0].lower(), v['title']))
+    name = html.escape(v['name']) + (f', {time_}' if time_ else '')
+    lead = html.escape(v['hook'], quote=False) or t
+    meta = f'{t}<br>{name}' if v['hook'] else name
+    return (f'<li><a href="https://www.youtube.com/watch?v={v["id"]}" target="_blank" rel="noopener" data-goatcounter-click="jrc-youtube-{v["n"]}">'
+            f'<span class="cover"><img src="covers/{v["n"]}.jpg" alt="" loading="lazy"></span>\n'
+            f'<span class="hook">{lead}</span>\n<span class="meta">{meta}</span></a></li>')
+
+
+def main():
+    page = open(PAGE, encoding='utf-8').read()
+    block = re.search(r'(<ul class="eps">\n)(.*?)(\n\s*</ul>)', page, re.S)
+    if not block:
+        sys.exit('the list of protocols was not found in the page')
+    cards = {re.search(r'jrc-youtube-(\d{3})', li)[1]: li for li in re.findall(r'<li>.*?</li>', block[2], re.S)}
+    state = json.load(open(STATE, encoding='utf-8')) if os.path.exists(STATE) else {}
+    found = sorted(sessions(get(FEED)), key=lambda v: v['n'])
+    print('on youtube:', ', '.join(v['n'] for v in found) or 'none in the latest feed')
+    for v in found:
+        if v['n'] in cards:
+            state.setdefault(v['n'], v['id'])
+            continue
+        if not cover(v['id'], v['n']):
+            print(f'{v["n"]}: no thumbnail yet, trying again next time')
+            continue
+        cards[v['n']] = card(v, length(v['id']))
+        state[v['n']] = v['id']
+        print(f'added {v["n"]}: {v["title"]}')
+        page = re.sub(rf'<li><b>{v["n"]}</b>.*?</li>', '', page, flags=re.S)
+    new = '\n'.join(cards[n] for n in sorted(cards))
+    page = re.sub(r'(<ul class="eps">\n).*?(\n\s*</ul>)', lambda m: m[1] + new + m[2], page, count=1, flags=re.S)
+    page = re.sub(r'\s*<p class="label">Future transmissions</p>\s*<ul>\s*</ul>', '', page)
+    with open(PAGE, 'w', encoding='utf-8') as f:
+        f.write(page)
+    with open(STATE, 'w', encoding='utf-8') as f:
+        json.dump(dict(sorted(state.items())), f, indent=1)
+        f.write('\n')
+
+
+if __name__ == '__main__':
+    main()

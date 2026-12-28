@@ -1,0 +1,33 @@
+# Checks the J Research Center YouTube channel every hour and adds new protocols
+# to maansijain.com/jresearchcenter/. To stop it: Actions tab, this workflow, Disable.
+name: J Research Center page
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/jresearchcenter.yml', '.github/scripts/jrc_update.py']
+permissions:
+  contents: write
+  pages: write
+concurrency: jresearchcenter
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/jrc_update.py
+      - name: Save changes, if any
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add jresearchcenter
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "J Research Center: update protocols from YouTube"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "site build starts by itself"
