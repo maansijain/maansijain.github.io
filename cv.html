@@ -221,30 +221,29 @@ a { color: inherit; text-decoration: none; }
   margin-bottom: 10px;
 }
 
-/* ── ARTIST VIDEO ── */
-.artist-video {
-  border-bottom: 1px solid #e8321a;
-}
-
-.artist-video video {
-  width: 100%;
-  max-height: 90vh;
-  display: block;
-  object-fit: cover;
-}
-
+/* ── WORKS CAROUSEL + INVITATION ── */
+.wk { border-bottom: 1px solid #e8321a; padding: 44px 0 36px; }
+.wk-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 0 40px; margin-bottom: 32px; }
+.wk-nav { display: flex; gap: 8px; margin-right: -12px; }
+.wk-nav button { min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 13px; color: #111; cursor: pointer; white-space: nowrap; }
+.wk-nav button:hover { color: #e8321a; }
+.wk-nav button:disabled { color: #bbb; cursor: default; }
+.wk-row { position: relative; display: flex; align-items: flex-end; gap: 40px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 40px; padding: 0 40px 12px; scrollbar-width: none; }
+.wk-row::-webkit-scrollbar { display: none; }
+.wk-row:focus-visible, .wk-nav button:focus-visible, .inv a:focus-visible { outline: 2px solid #111; outline-offset: -2px; }
+.wk-row figure { flex: none; margin: 0; scroll-snap-align: start; width: min(calc(var(--r) * min(68vh, 620px)), 82vw); }
+.wk-row img { display: block; width: 100%; height: auto; }
+.wk-row figcaption { height: 3.2em; margin-top: 12px; font-size: 13px; line-height: 1.6; color: #444; }
+.inv { padding: 52px 40px 60px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.inv a { color: #e8321a; font-size: clamp(30px, 5.4vw, 76px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; text-transform: uppercase; }
+.inv a:hover { color: #111; }
 @media (max-width: 800px) {
-  .artist-video video {
-    max-height: 70vh;
-  }
-}
-
-.photo-caption {
-  padding: 12px 40px;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: #aaa;
-  border-bottom: 1px solid #e8321a;
+  .wk { padding: 32px 0 20px; }
+  .wk-head { padding: 0 20px; margin-bottom: 24px; }
+  .wk-row { gap: 20px; padding: 0 20px 8px; scroll-padding-left: 20px; }
+  .wk-row figure { width: min(calc(var(--r) * 44vh), 82vw); }
+  .inv { padding: 40px 20px 48px; }
+  .inv a { font-size: 7.3vw; white-space: nowrap; }
 }
 
 /* ── FOOTER ── */
@@ -268,7 +267,6 @@ a { color: inherit; text-decoration: none; }
   .cv-section > .cv-section-label { margin-bottom: 24px; }
   .cv-year { grid-template-columns: 56px 1fr; gap: 0 12px; }
   .cv-year-num { font-size: 18px; }
-  .photo-caption { padding: 12px 20px; }
 }
 
 /* ── EXHIBITIONS LIST ── */
@@ -695,19 +693,44 @@ dialog img { width: 100%; height: 100%; object-fit: contain; padding: 20px; }
 
 </div><!-- /cv-body -->
 
-<!-- VIDEO OF ARTIST -->
-<div class="artist-video">
-  <video
-    src="images/maansi jain night mode.MP4"
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="metadata"
-    aria-label="maansi jain, artist video">
-  </video>
-</div>
-<div class="photo-caption">maansi jain, 2026</div>
+<!-- WORKS: swipe sideways. to add one, copy a <figure> line; --r is width divided by height -->
+<section class="wk" id="works" aria-labelledby="works-title">
+  <div class="wk-head"><h2 class="cv-section-label" id="works-title">Works</h2><span class="wk-nav"><button type="button" id="wk-p">&larr; back</button><button type="button" id="wk-n">next &rarr;</button></span></div>
+  <div class="wk-row" id="wk-row" tabindex="0" role="group" aria-label="works by maansi jain, swipe sideways">
+    <figure style="--r:1.0000"><img src="/images/maansi-jain-brb-going-to-dance-in-berlin-2023.jpg" width="1200" height="1200" loading="lazy" alt="brb: going to dance in berlin, 2023, by maansi jain"><figcaption><em>brb: going to dance in berlin</em>, 2023</figcaption></figure>
+    <figure style="--r:1.5089"><img src="/images/trimmed/maansi-jain-no-were-going-elsewhere-2020.jpg" width="1017" height="674" loading="lazy" alt="no we’re going elsewhere, 2020, by maansi jain"><figcaption><em>no we’re going elsewhere</em>, 2020</figcaption></figure>
+    <figure style="--r:1.3333"><img src="/images/editions/maansi-jain-sorry-2-have-confused-fear-with-intuition-2018.jpg" width="1600" height="1200" loading="lazy" alt="sorry 2 have confused fear with intuition, 2018, by maansi jain"><figcaption><em>sorry 2 have confused fear with intuition</em>, 2018</figcaption></figure>
+    <figure style="--r:0.7033"><img src="/images/trimmed/maansi-jain-raw-innard-style-custom-carpentry-surface-pictured-2020.jpg" width="697" height="991" loading="lazy" alt="raw innard style custom carpentry, surface pictured, 2020, by maansi jain"><figcaption><em>raw innard style custom carpentry, surface pictured</em>, 2020</figcaption></figure>
+    <figure style="--r:0.7731"><img src="/images/trimmed/maansi-jain-gaze-2025.jpg" width="811" height="1049" loading="lazy" alt="gaze, 2025, by maansi jain"><figcaption><em>gaze</em>, 2025</figcaption></figure>
+    <figure style="--r:0.6599"><img src="/images/trimmed/maansi-jain-ill-think-about-it-tomorrow-2020.jpg" width="753" height="1141" loading="lazy" alt="i’ll think about it tomorrow, 2020, by maansi jain"><figcaption><em>i’ll think about it tomorrow</em>, 2020</figcaption></figure>
+    <figure style="--r:0.7500"><img src="/images/maansi-jain-the-only-living-swimmer-in-mumbai-2025.jpg" width="900" height="1200" loading="lazy" alt="the only living swimmer in mumbai, 2025, by maansi jain"><figcaption><em>the only living swimmer in mumbai</em>, 2025</figcaption></figure>
+    <figure style="--r:1.5080"><img src="/images/editions/maansi-jain-sorry-4-being-so-blind-2018.jpg" width="1600" height="1061" loading="lazy" alt="sorry 4 being so blind, 2018, by maansi jain"><figcaption><em>sorry 4 being so blind</em>, 2018</figcaption></figure>
+    <figure style="--r:0.9964"><img src="/images/trimmed/maansi-jain-searching-for-an-open-air-chattarpur-farmhouse-life-in-delhi-2023.jpg" width="1120" height="1124" loading="lazy" alt="searching for an open air (chattarpur farmhouse life in delhi), 2023, by maansi jain"><figcaption><em>searching for an open air (chattarpur farmhouse life in delhi)</em>, 2023</figcaption></figure>
+    <figure style="--r:0.8234"><img src="/images/trimmed/maansi-jain-where-am-i-we-asked-the-blue-dot-2023.jpg" width="1110" height="1348" loading="lazy" alt="where am i, we asked the blue dot, 2023, by maansi jain"><figcaption><em>where am i, we asked the blue dot</em>, 2023</figcaption></figure>
+  </div>
+</section>
+
+<!-- INVITATION -->
+<nav class="inv" aria-label="collect or commission">
+  <a href="/commission/">Commission a work <span aria-hidden="true">&rarr;</span></a>
+  <a href="/available-works/">See available works <span aria-hidden="true">&rarr;</span></a>
+</nav>
+<script>
+(function () {
+  var row = document.getElementById('wk-row'), f = [].slice.call(row.children), p = document.getElementById('wk-p'), n = document.getElementById('wk-n');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function left(el) { return el.offsetLeft - f[0].offsetLeft; }
+  function at() { var k = 0; f.forEach(function (el, i) { if (left(el) <= row.scrollLeft + 8) k = i; }); return k; }
+  function go(d) { var t = f[Math.max(0, Math.min(f.length - 1, at() + d))]; row.scrollTo({ left: left(t), behavior: calm ? 'auto' : 'smooth' }); }
+  function ends() { p.disabled = row.scrollLeft < 8; n.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8; }
+  p.addEventListener('click', function () { go(-1); });
+  n.addEventListener('click', function () { go(1); });
+  row.addEventListener('scroll', ends, { passive: true });
+  addEventListener('resize', ends);
+  row.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go(d); } });
+  ends();
+})();
+</script>
 
 <dialog id="v" aria-label="photo viewer">
   <div class="bar"><span><button id="p">&larr; back</button><button id="n">next &rarr;</button></span><button id="x">close</button></div>
