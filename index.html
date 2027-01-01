@@ -366,35 +366,10 @@ margin: 0 auto;
 .tick i { font-style: normal; color: #e8321a; padding-left: 0.32em; }
 @media (prefers-reduced-motion: reduce) { .tick { overflow-x: auto; } .tick-set { animation: none; } .tick-set[aria-hidden] { display: none; } }
 
-footer {
-padding: 20px 40px;
-display: flex;
-justify-content: space-between;
-align-items: center;
-}
 
-.footer-left {
-font-size: 11px;
-letter-spacing: 0.1em;
-text-transform: uppercase;
-color: #aaa;
-}
 
-.footer-links {
-flex-wrap: wrap;
-display: flex;
-gap: 28px;
-}
 
-.footer-links a {
-font-size: 11px;
-letter-spacing: 0.1em;
-text-transform: uppercase;
-color: #aaa;
-transition: color 0.15s;
-}
 
-.footer-links a:hover { color: #e8321a; }
 
 @media (max-width: 800px) {
 .topbar { padding: 0 20px; }
@@ -410,7 +385,6 @@ transition: color 0.15s;
 .col { border-right: none; border-bottom: 1px solid #e8321a; padding: 36px 20px; }
 .col:last-child { border-bottom: none; }
 .commission-bar { padding: 16px 20px; flex-direction: column; gap: 10px; align-items: flex-start; }
-footer { padding: 18px 20px; flex-direction: column; gap: 12px; align-items: flex-start; }
 }
 </style>
 
@@ -419,6 +393,7 @@ footer { padding: 18px 20px; flex-direction: column; gap: 12px; align-items: fle
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/footer.css">
 </head>
 <body><script src="/drop-bar.js"></script>
 
@@ -568,20 +543,20 @@ footer { padding: 18px 20px; flex-direction: column; gap: 12px; align-items: fle
 </section>
 <div class="xp-line"><a href="/cv#press">all press &rarr;</a></div>
 
-<footer>
-  <div class="footer-left">&copy; maansi jain 2026</div>
-  <div class="footer-links">
+<footer class="site-foot">
+  <a href="/">&copy; maansi jain 2027</a>
+  <nav aria-label="footer">
     <a href="/workshops/">Experiences</a>
     <a href="/commission/">Commission</a>
     <a href="/cv">CV</a>
-    <a href="#merch">Merch</a>
+    <a href="/#merch">Merch</a>
     <a href="https://slurrrrrrrp.gumroad.com/" target="_blank" rel="noopener">Poems</a>
     <a href="/available-works/">Available Works</a>
     <a href="https://www.instagram.com/slurrrrrrrp_/" target="_blank" rel="noopener">Instagram</a>
-    <a href="/commission/#photography" style="white-space:nowrap;">Photo Services</a>
-    <a href="/jresearchcenter/" style="white-space:nowrap;">J Research Center</a>
+    <a href="/commission/#photography">Photo Services</a>
+    <a href="/jresearchcenter/">J Research Center</a>
     <a href="mailto:janusroth8@gmail.com">Contact</a>
-  </div>
+  </nav>
 </footer>
 
 </body>

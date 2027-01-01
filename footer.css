@@ -1,0 +1,10 @@
+/* the one footer for every page. same markup everywhere; dark pages only set --foot (text colour) and --foot-line (top border) */
+.site-foot { box-sizing: border-box; width: 100%; margin: 0; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; gap: 12px 28px; border-top: var(--foot-line, 0); font: 400 11px/1.5 'Helvetica Neue', Helvetica, Inter, Arial, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--foot, #767676); }
+.site-foot a { color: inherit; text-decoration: none; white-space: nowrap; padding: 4px 0; border: 0; }
+.site-foot a:hover { color: #e8321a; }
+.site-foot a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.site-foot nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 28px; margin: 0; padding: 0; }
+@media (max-width: 800px) {
+  .site-foot { padding: 18px 20px; flex-direction: column; align-items: flex-start; }
+  .site-foot nav { justify-content: flex-start; gap: 4px 24px; }
+}

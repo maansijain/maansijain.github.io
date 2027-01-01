@@ -108,9 +108,6 @@ h1 { font-size: clamp(40px, 7.4vw, 108px); white-space: nowrap; }
 .notice { border-top: 3px solid var(--white); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 14px 40px; padding-block: 20px 44px; }
 .notice p { max-width: 46em; }
 .notice p + p { margin-top: 12px; }
-footer { border-top: 1px solid #444; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; padding-block: 20px 28px; }
-footer a { padding-block: 6px; }
-footer a:hover { color: var(--red); }
 
 @media (max-width: 800px) {
   .hero, .start .wrap, .points .wrap, .found, .notice { grid-template-columns: minmax(0, 1fr); }
@@ -126,6 +123,8 @@ footer a:hover { color: var(--red); }
   .p1, .p2 { animation: none; }
 }
 </style>
+<link rel="stylesheet" href="/footer.css">
+<style>:root { --foot: #bbb; --foot-line: 1px solid #444; }</style>
 </head>
 <body>
 <header class="wrap"><div class="bar label"><span>J Research Center</span><span>Department of Applied Emotional Research</span></div></header>
@@ -218,7 +217,21 @@ footer a:hover { color: var(--red); }
 </div></section>
 </main>
 
-<footer class="wrap label"><a href="/">&larr; maansijain.com</a><a href="https://www.youtube.com/@jresearchcenter" target="_blank" rel="noopener" data-goatcounter-click="jrc-youtube-channel-footer">youtube</a></footer>
+<footer class="site-foot">
+  <a href="/">&copy; maansi jain 2027</a>
+  <nav aria-label="footer">
+    <a href="/workshops/">Experiences</a>
+    <a href="/commission/">Commission</a>
+    <a href="/cv">CV</a>
+    <a href="/#merch">Merch</a>
+    <a href="https://slurrrrrrrp.gumroad.com/" target="_blank" rel="noopener">Poems</a>
+    <a href="/available-works/">Available Works</a>
+    <a href="https://www.instagram.com/slurrrrrrrp_/" target="_blank" rel="noopener">Instagram</a>
+    <a href="/commission/#photography">Photo Services</a>
+    <a href="/jresearchcenter/">J Research Center</a>
+    <a href="mailto:janusroth8@gmail.com">Contact</a>
+  </nav>
+</footer>
 
 <script>
 /* the points light up one after another, like the films. choosing one stops the sequence there. */
