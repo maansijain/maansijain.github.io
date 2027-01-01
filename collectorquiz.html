@@ -119,13 +119,15 @@ img{display:block}
 {"@context":"https://schema.org","@type":"WebPage","name":"what kind of collector are you?","url":"https://maansijain.com/collectorquiz.html","description":"a quiz for art collectors in berlin, new york, miami, paris and hong kong: eight questions match you with a great collector from history and a work by maansi jain.","inLanguage":"en","keywords":"art collector quiz, collect art berlin, collect art new york, collect art miami, collect art paris, collect art hong kong, buy contemporary art, art basel, editions, works on paper, sculpture","audience":{"@type":"Audience","audienceType":"art collectors","geographicArea":[{"@type":"City","name":"Berlin"},{"@type":"City","name":"New York"},{"@type":"City","name":"Miami"},{"@type":"City","name":"Paris"},{"@type":"City","name":"Hong Kong"}]},"author":{"@type":"Person","name":"maansi jain","url":"https://maansijain.com/","jobTitle":"conceptual artist","homeLocation":{"@type":"City","name":"Berlin"}},"about":[{"@type":"Thing","name":"art collecting"},{"@type":"Thing","name":"contemporary art"}],"image":"https://maansijain.com/images/editions/maansi-jain-magic-2026.jpg"}
 </script>
 <link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/menu.css">
+<script defer src="/menu.js"></script>
 <style>:root { --foot-line: 1px solid #111; }</style>
 </head>
 <body><script src="/drop-bar.js"></script>
 
 <div class="topbar">
   <a href="/" class="topbar-name">maansi jain</a>
-  <div class="topbar-right">what kind of collector are you?</div>
+  <button class="mj-open" type="button" aria-haspopup="dialog" aria-label="index">&lt;index&gt;</button>
 </div>
 
 <section id="landing" class="screen active">
@@ -365,17 +367,43 @@ function resetQuiz(){history.replaceState(null,'',location.pathname);show('landi
 <footer class="site-foot">
   <a href="/">&copy; maansi jain 2027</a>
   <nav aria-label="footer">
-    <a href="/workshops/">Experiences</a>
-    <a href="/commission/">Commission</a>
-    <a href="/cv">CV</a>
-    <a href="/#merch">Merch</a>
-    <a href="https://slurrrrrrrp.gumroad.com/" target="_blank" rel="noopener">Poems</a>
-    <a href="/available-works/">Available Works</a>
-    <a href="https://www.instagram.com/slurrrrrrrp_/" target="_blank" rel="noopener">Instagram</a>
-    <a href="/commission/#photography">Photo Services</a>
-    <a href="/jresearchcenter/">J Research Center</a>
     <a href="mailto:janusroth8@gmail.com">Contact</a>
+    <a href="https://www.instagram.com/slurrrrrrrp_/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://slurrrrrrp.substack.com/" target="_blank" rel="noopener">Substack</a>
+    <a href="/analytics-privacy.html">Privacy</a>
   </nav>
 </footer>
+
+<!-- the index: same markup on every page -->
+<dialog class="mj-menu" id="mj-menu" aria-label="index">
+  <div class="mj-top"><a href="/">maansi jain</a><button class="mj-close" type="button" aria-label="close index">&lt;/index&gt;</button></div>
+  <nav class="mj-groups" aria-label="all pages">
+    <div class="mj-group"><h2>see</h2><ul>
+      <li><a href="/vanhofen/">You're the Prize</a></li>
+      <li><a href="/available-works/">Available Works</a></li>
+      <li><a href="/warpmafia/">Warp Mafia</a></li>
+      <li><a href="/cv">CV</a></li>
+      <li><a href="/cv#press">Press</a></li>
+    </ul></div>
+    <div class="mj-group"><h2>buy or book</h2><ul>
+      <li><a href="/commission/">Commission</a></li>
+      <li><a href="/commission/#photography">Photo Services</a></li>
+      <li><a href="/workshops/">Experiences</a></li>
+      <li><a href="https://skumbagh.com/" target="_blank" rel="noopener">Merch <small aria-hidden="true">&#8599;&#xFE0E;</small></a></li>
+      <li><a href="https://slurrrrrrrp.gumroad.com/" target="_blank" rel="noopener">Poems <small aria-hidden="true">&#8599;&#xFE0E;</small></a></li>
+    </ul></div>
+    <div class="mj-group"><h2>play and read</h2><ul>
+      <li><a href="/collectorquiz.html">What kind of collector are you?</a></li>
+      <li><a href="/monsoonquiz.html">Monsoon Prescription</a></li>
+      <li><a href="https://slurrrrrrp.substack.com/" class="mj-asis" target="_blank" rel="noopener">spEEch_2_ tExT.rar <small aria-hidden="true">&#8599;&#xFE0E;</small></a></li>
+      <li><a href="/jresearchcenter/">J Research Center</a></li>
+    </ul></div>
+    <div class="mj-group"><h2>say hi</h2><ul>
+      <li><a href="https://www.instagram.com/slurrrrrrrp_/" target="_blank" rel="noopener">Instagram <small aria-hidden="true">&#8599;&#xFE0E;</small></a></li>
+      <li><a href="mailto:janusroth8@gmail.com">Contact</a></li>
+    </ul></div>
+  </nav>
+</dialog>
+
 </body>
 </html>

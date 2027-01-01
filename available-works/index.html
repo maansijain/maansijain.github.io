@@ -142,16 +142,14 @@ dialog#viewer::backdrop { background: rgba(255,255,255,0.92); }
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/menu.css">
+<script defer src="/menu.js"></script>
 </head>
 <body><script src="/drop-bar.js"></script>
 
 <div class="topbar">
   <a class="topbar-name" href="/">maansi jain</a>
-  <span class="topbar-right">
-    <span class="topbar-place">Conceptual Artist — Berlin / Delhi / NYC / Paris</span>
-    <a class="topbar-tab" href="/commission/">Commission</a>
-    <a class="topbar-tab is-current" href="/available-works/" aria-current="page">Available Works</a>
-  </span>
+  <button class="mj-open" type="button" aria-haspopup="dialog" aria-label="index">&lt;index&gt;</button>
 </div>
 
 <div class="hero">
@@ -890,18 +888,44 @@ document.querySelectorAll('.all').forEach(b => { const more = b.textContent; b.o
 <footer class="site-foot">
   <a href="/">&copy; maansi jain 2027</a>
   <nav aria-label="footer">
-    <a href="/workshops/">Experiences</a>
-    <a href="/commission/">Commission</a>
-    <a href="/cv">CV</a>
-    <a href="/#merch">Merch</a>
-    <a href="https://slurrrrrrrp.gumroad.com/" target="_blank" rel="noopener">Poems</a>
-    <a href="/available-works/">Available Works</a>
-    <a href="https://www.instagram.com/slurrrrrrrp_/" target="_blank" rel="noopener">Instagram</a>
-    <a href="/commission/#photography">Photo Services</a>
-    <a href="/jresearchcenter/">J Research Center</a>
     <a href="mailto:janusroth8@gmail.com">Contact</a>
+    <a href="https://www.instagram.com/slurrrrrrrp_/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://slurrrrrrp.substack.com/" target="_blank" rel="noopener">Substack</a>
+    <a href="/analytics-privacy.html">Privacy</a>
   </nav>
 </footer>
+
+<!-- the index: same markup on every page -->
+<dialog class="mj-menu" id="mj-menu" aria-label="index">
+  <div class="mj-top"><a href="/">maansi jain</a><button class="mj-close" type="button" aria-label="close index">&lt;/index&gt;</button></div>
+  <nav class="mj-groups" aria-label="all pages">
+    <div class="mj-group"><h2>see</h2><ul>
+      <li><a href="/vanhofen/">You're the Prize</a></li>
+      <li><a href="/available-works/">Available Works</a></li>
+      <li><a href="/warpmafia/">Warp Mafia</a></li>
+      <li><a href="/cv">CV</a></li>
+      <li><a href="/cv#press">Press</a></li>
+    </ul></div>
+    <div class="mj-group"><h2>buy or book</h2><ul>
+      <li><a href="/commission/">Commission</a></li>
+      <li><a href="/commission/#photography">Photo Services</a></li>
+      <li><a href="/workshops/">Experiences</a></li>
+      <li><a href="https://skumbagh.com/" target="_blank" rel="noopener">Merch <small aria-hidden="true">&#8599;&#xFE0E;</small></a></li>
+      <li><a href="https://slurrrrrrrp.gumroad.com/" target="_blank" rel="noopener">Poems <small aria-hidden="true">&#8599;&#xFE0E;</small></a></li>
+    </ul></div>
+    <div class="mj-group"><h2>play and read</h2><ul>
+      <li><a href="/collectorquiz.html">What kind of collector are you?</a></li>
+      <li><a href="/monsoonquiz.html">Monsoon Prescription</a></li>
+      <li><a href="https://slurrrrrrp.substack.com/" class="mj-asis" target="_blank" rel="noopener">spEEch_2_ tExT.rar <small aria-hidden="true">&#8599;&#xFE0E;</small></a></li>
+      <li><a href="/jresearchcenter/">J Research Center</a></li>
+    </ul></div>
+    <div class="mj-group"><h2>say hi</h2><ul>
+      <li><a href="https://www.instagram.com/slurrrrrrrp_/" target="_blank" rel="noopener">Instagram <small aria-hidden="true">&#8599;&#xFE0E;</small></a></li>
+      <li><a href="mailto:janusroth8@gmail.com">Contact</a></li>
+    </ul></div>
+  </nav>
+</dialog>
+
 
 </body>
 </html>

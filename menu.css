@@ -1,0 +1,34 @@
+/* the index (site menu), same on every page. links live in menu.js */
+.mj-open { flex: none; height: 44px; margin: -14px -12px; padding: 0 12px; border: 0; background: none; color: inherit; font: 700 12px/1.5 'Helvetica Neue', Helvetica, Inter, Arial, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+.topbar-name + .mj-open { color: var(--mj-ink, inherit); }
+.mj-open:focus-visible, .mj-menu a:focus-visible, .mj-close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.mj-open.mj-loose { position: absolute; top: 24px; right: 20px; margin: 0; }
+@media (hover: hover) { .mj-open:hover { color: #e8321a; } .mj-red .mj-open:hover { color: #111; } }
+.mj-red .mj-open { color: #e8321a; }
+/* j research center sets its bar type itself */
+header.wrap .mj-open { font: inherit; letter-spacing: inherit; }
+
+.mj-menu { box-sizing: border-box; position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: #e8321a; overflow-y: auto; overscroll-behavior: contain; font-family: 'Helvetica Neue', Helvetica, Inter, Arial, sans-serif; text-align: left; }
+.mj-menu::backdrop { background: #fff; }
+html:has(.mj-menu[open]) { overflow: hidden; }
+.mj-menu * { box-sizing: border-box; }
+.mj-top { position: sticky; top: 0; z-index: 1; background: #fff; height: 44px; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e8321a; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.mj-menu a { color: inherit; text-decoration: none; border: 0; }
+.mj-close { height: 44px; margin-right: -12px; padding: 0 12px; border: 0; background: none; color: inherit; font: inherit; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+.mj-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 40px; padding: 40px; }
+.mj-group h2 { margin: 0 0 12px; font-size: 11px; font-weight: 700; line-height: 1.5; letter-spacing: 0.18em; text-transform: uppercase; color: #111; }
+.mj-group ul { list-style: none; margin: 0; padding: 0; }
+.mj-group li { margin: 0; padding: 0; }
+.mj-group a { display: inline-block; padding: 4px 0; font-size: clamp(28px, 3.4vw, 48px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
+.mj-group a.mj-asis { text-transform: none; }
+.mj-group a[aria-current] { color: #111; }
+.mj-group small { font-size: 0.55em; font-weight: 400; letter-spacing: 0; vertical-align: 0.5em; }
+@media (hover: hover) { .mj-menu a:hover, .mj-close:hover { color: #111; } }
+
+@media (max-width: 800px) {
+  .mj-top { padding: 0 20px; }
+  .mj-groups { grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 26px 20px 48px; }
+  .mj-group a { padding: 6px 0; }
+}
+/* experiences pages: keep name and index on one line on phones */
+@media (max-width: 800px) { body > header:not(.topbar):not(.wrap) { flex-direction: row !important; justify-content: space-between !important; } }
