@@ -144,20 +144,19 @@ a { color: inherit; text-decoration: none; }
 
 .cv-section {
   border-bottom: 1px solid #e8321a;
-  padding: 48px 0 52px;
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 40px;
+  margin: 0 -40px;
+  padding: 44px 40px 52px;
 }
+.cv-section > .cv-section-label { margin-bottom: 32px; }
 
+/* one header style for every section */
 .cv-section-label {
-  font-size: 10px;
+  font-size: clamp(76px, 9.6vw, 150px);
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: -0.04em;
+  line-height: 0.85;
   text-transform: uppercase;
-  color: #aaa;
-  padding-top: 3px;
-  flex-shrink: 0;
+  color: #e8321a;
 }
 
 .cv-section-content { }
@@ -183,25 +182,25 @@ a { color: inherit; text-decoration: none; }
 /* year groupings */
 .cv-year {
   display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 0 16px;
-  margin-bottom: 4px;
+  grid-template-columns: 200px 1fr;
+  gap: 0 40px;
+  margin-bottom: 14px;
   align-items: baseline;
 }
 
 .cv-year-num {
-  font-size: 10px;
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #aaa;
-  padding-top: 2px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #e8321a;
 }
 
 .cv-year-entries { }
 
 .cv-year-entry {
-  font-size: 13px;
-  line-height: 1.85;
+  font-size: 14px;
+  line-height: 1.6;
   color: #333;
   margin-bottom: 2px;
   padding-left: 0;
@@ -213,7 +212,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* honors / education — plain paragraphs */
-.cv-plain a { border-bottom: 1px solid #ccc; }
+.cv-plain a { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: #111; border-bottom: 2px solid #111; }
 .cv-plain a:hover { color: #e8321a; border-color: #e8321a; }
 .cv-plain {
   font-size: 13px;
@@ -289,13 +288,17 @@ footer {
   .bio-image img, .bio-image-placeholder { min-height: 280px; }
   .bio-text { padding: 36px 20px; }
   .cv-body { padding: 0 20px; }
-  .cv-section { grid-template-columns: 1fr; gap: 16px; padding: 36px 0; }
+  .cv-section-label { font-size: 11.4vw; }
+  .cv-section { margin: 0 -20px; padding: 32px 20px 36px; }
+  .cv-section > .cv-section-label { margin-bottom: 24px; }
+  .cv-year { grid-template-columns: 56px 1fr; gap: 0 12px; }
+  .cv-year-num { font-size: 18px; }
   .photo-caption { padding: 12px 20px; }
   footer { padding: 18px 20px; flex-direction: column; gap: 12px; align-items: flex-start; }
 }
 
 /* ── EXHIBITIONS LIST ── */
-.xh { border-bottom: 1px solid #e8321a; padding: 48px 0 52px; font-size: 14px; line-height: 1.6; scroll-margin-top: 0; }
+.xh { border-bottom: 1px solid #e8321a; margin: 0 -40px; padding: 44px 40px 52px; font-size: 14px; line-height: 1.6; scroll-margin-top: 0; }
 .xh button, dialog button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 .xh :focus-visible, dialog :focus-visible { outline: 2px solid #e8321a; outline-offset: 2px; }
 .xh img { display: block; width: 100%; height: auto; }
@@ -368,12 +371,12 @@ dialog img { width: 100%; height: 100%; object-fit: contain; padding: 20px; }
 .bio-tag { font-size: clamp(52px, 7.2vw, 104px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.88; text-transform: uppercase; color: #e8321a; margin-bottom: 32px; }
 .bio-tag span { display: block; color: #111; }
 .ed { padding: 44px 40px 0; border-bottom: 1px solid #e8321a; }
-.ed-now { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: end; padding: 18px 0 34px; }
-.ed-year { font-size: 22.5vw; font-weight: 700; letter-spacing: -0.06em; line-height: 0.8; font-variant-numeric: tabular-nums; color: #e8321a; }
+.ed-now { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; align-items: end; padding: 44px 0 34px; }
+.ed-year { font-size: calc(22.5vw - 27px); font-weight: 700; letter-spacing: -0.06em; line-height: 0.8; font-variant-numeric: tabular-nums; color: #111; }
 .ed-items { display: grid; align-items: end; }
 .ed-item { grid-area: 1 / 1; visibility: hidden; }
 .ed-item.on { visibility: visible; }
-.ed-item h3 { font-size: clamp(36px, 3.9vw, 58px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; text-transform: uppercase; }
+.ed-item h3 { font-size: clamp(30px, 3.9vw, 58px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; text-transform: uppercase; }
 .ed-item p { font-size: 16px; line-height: 1.45; color: #333; margin-top: 14px; }
 .ed-years { display: flex; margin: 0 -40px; border-top: 1px solid #e8321a; }
 .ed-years button { flex: 1; height: 64px; padding: 0; font: inherit; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #111; background: none; border: 0; border-right: 1px solid #e8321a; border-radius: 0; cursor: pointer; }
@@ -382,15 +385,20 @@ dialog img { width: 100%; height: 100%; object-fit: contain; padding: 20px; }
 .ed-years button[aria-pressed="true"] { background: #e8321a; color: #fff; }
 .ed-years button:focus-visible { outline: 3px solid #111; outline-offset: -3px; }
 .portrait .bio-image img { height: auto; min-height: 0; }
-.portrait-text { padding: 0 40px; align-self: end; }
+.portrait-text { align-self: end; padding: 0 40px; }
+.portrait .bio-image { margin: 0; }
+.portrait figcaption { padding: 12px 40px; font-size: 12px; letter-spacing: 0.03em; color: #666; }
+.portrait figcaption a { color: #111; font-weight: 700; border-bottom: 1px solid #111; }
+.portrait figcaption a:hover { color: #e8321a; border-color: #e8321a; }
 .portrait-text .cv-plain { font-size: clamp(16px, 1.7vw, 22px); line-height: 1.35; margin-bottom: 14px; color: #111; }
-.portrait-text .cv-section { grid-template-columns: 1fr; gap: 20px; border-bottom: 0; }
+.portrait-text .cv-section { border-bottom: 0; }
 @media (max-width: 800px) {
   .bio-section { grid-template-columns: minmax(0, 1fr); }
   .bio-wall { padding: 20px; border-right: 0; border-bottom: 1px solid #e8321a; }
   .bio-tag { font-size: 15.5vw; margin-bottom: 26px; }
   .ed { padding: 32px 20px 0; }
-  .ed-now { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-bottom: 26px; }
+  .ed-now { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 28px 0 26px; }
+  .xh { margin: 0 -20px; padding: 32px 20px 36px; }
   .ed-year { font-size: 38vw; }
   .ed-items, .ed-now { align-items: start; }
   .ed-item h3 { font-size: 9.4vw; }
@@ -398,13 +406,13 @@ dialog img { width: 100%; height: 100%; object-fit: contain; padding: 20px; }
   .ed-years { margin: 0 -20px; }
   .ed-years button { font-size: 16px; height: 56px; }
   .portrait-text { padding: 0 20px; }
+  .portrait figcaption { padding: 12px 20px; }
 }
 
 /* ── PRESS ── a red bar steps down the list */
 .pr { margin: 0 -40px; border-bottom: 1px solid #e8321a; }
 .cv-section:has(+ .pr) { border-bottom: 0; }
 .pr-head { display: flex; align-items: baseline; justify-content: space-between; padding: 44px 40px 28px; }
-.pr-head h2 { color: #e8321a; font-size: clamp(64px, 12vw, 150px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.85; text-transform: uppercase; }
 .pr-head button { font: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #111; background: none; border: 0; border-bottom: 2px solid #111; border-radius: 0; padding: 14px 0 2px; cursor: pointer; }
 .pr-head button:hover { color: #e8321a; border-color: #e8321a; }
 .pr a { display: flex; align-items: center; justify-content: space-between; gap: 32px; border-top: 1px solid #e8321a; padding: 0 40px; height: 76px; }
@@ -484,12 +492,13 @@ dialog img { width: 100%; height: 100%; object-fit: contain; padding: 20px; }
 
 <!-- PORTRAIT + HONORS -->
 <div class="bio-section portrait">
-  <div class="bio-image">
-    <img src="images/IMG_6333 2.webp" width="2000" height="2414" loading="lazy" alt="portrait of maansi jain on a red leather sofa">
-  </div>
+  <figure class="bio-image">
+    <img src="images/IMG_6333 2.webp" width="2000" height="2414" loading="lazy" alt="portrait of maansi jain on a red leather sofa, photo by Jude Vadee">
+    <figcaption>photo by <a href="https://www.instagram.com/judevadee" target="_blank" rel="noopener">Jude Vadee</a></figcaption>
+  </figure>
   <div class="portrait-text">
   <div class="cv-section">
-    <div class="cv-section-label">Honors</div>
+    <h2 class="cv-section-label">Honors</h2>
     <div class="cv-section-content">
       <p class="cv-plain">Undergraduate Awards: Shortlisted in Visual Arts (2013)</p>
       <p class="cv-plain">Graduated NYU Cum Laude, NY — Founders' Day Award (2013)</p>
@@ -505,7 +514,7 @@ dialog img { width: 100%; height: 100%; object-fit: contain; padding: 20px; }
 
   <!-- SELECTED PUBLICATIONS -->
   <div class="cv-section">
-    <div class="cv-section-label">Selected Publications</div>
+    <h2 class="cv-section-label">Publications</h2>
     <div class="cv-section-content">
       <p class="cv-plain"><a href="https://linktr.ee/slurrrrrrp" target="_blank" rel="noopener">See here &rarr;</a></p>
     </div>
@@ -513,7 +522,7 @@ dialog img { width: 100%; height: 100%; object-fit: contain; padding: 20px; }
 
   <!-- EXHIBITIONS: one list, tap a + for pictures -->
   <section class="xh" id="exhibitions" aria-label="exhibitions">
-    <h3 class="cv-section-label">Exhibitions</h3>
+    <h2 class="cv-section-label">Exhibitions</h2>
     <div class="filters" role="group" aria-label="filter exhibitions">
     <button data-f="" aria-pressed="true">all 52</button><button data-f="solo" aria-pressed="false">solo 7</button><button data-f="group" aria-pressed="false">group 36</button><button data-f="curated" aria-pressed="false">curated 9</button>
   </div>
@@ -542,7 +551,7 @@ dialog img { width: 100%; height: 100%; object-fit: contain; padding: 20px; }
 
   <!-- PERFORMANCES -->
   <div class="cv-section">
-    <div class="cv-section-label">Performances</div>
+    <h2 class="cv-section-label">Performances</h2>
     <div class="cv-section-content">
 
       <div class="cv-year">
@@ -605,7 +614,7 @@ dialog img { width: 100%; height: 100%; object-fit: contain; padding: 20px; }
 
   <!-- LECTURES -->
   <div class="cv-section">
-    <div class="cv-section-label">Lectures</div>
+    <h2 class="cv-section-label">Lectures</h2>
     <div class="cv-section-content">
 
       <div class="cv-year">
@@ -634,7 +643,7 @@ dialog img { width: 100%; height: 100%; object-fit: contain; padding: 20px; }
 
   <!-- RESIDENCIES -->
   <div class="cv-section">
-    <div class="cv-section-label">Residencies</div>
+    <h2 class="cv-section-label">Residencies</h2>
     <div class="cv-section-content">
 
       <div class="cv-year">
@@ -678,7 +687,7 @@ dialog img { width: 100%; height: 100%; object-fit: contain; padding: 20px; }
 
   <!-- PRESS: eight up front, the rest behind the button. add new ones as another <a> line -->
   <section class="pr" id="press" aria-labelledby="press-title">
-    <div class="pr-head"><h2 id="press-title">Press</h2><button type="button" id="press-all" aria-expanded="false" aria-controls="press-more">all 21 +</button></div>
+    <div class="pr-head"><h2 class="cv-section-label" id="press-title">Press</h2><button type="button" id="press-all" aria-expanded="false" aria-controls="press-more">all 21 +</button></div>
     <a href="https://www.monopol-magazin.de/angel-chair-contemporary-fine-arts-berlin-performance" target="_blank" rel="noopener"><b>Monopol</b><span>Angel Chair at Contemporary Fine Arts</span></a>
     <a href="https://www.vice.com/de/article/epggqe/people-of-color-warum-diese-fotografin-sich-uber-den-begriff-lustig-macht" target="_blank" rel="noopener"><b>VICE</b><span>ppl of technicolor</span></a>
     <a href="https://www.sleek-mag.com/article/warped-world-maansi-jain/" target="_blank" rel="noopener"><b>SLEEK</b><span>About my warped world</span></a>
@@ -707,7 +716,7 @@ dialog img { width: 100%; height: 100%; object-fit: contain; padding: 20px; }
 
   <!-- WRITING -->
   <div class="cv-section">
-    <div class="cv-section-label">Writing</div>
+    <h2 class="cv-section-label">Writing</h2>
     <div class="cv-section-content">
       <p class="cv-plain"><a href="https://www.vice.com/en/contributor/maansi-jain" target="_blank" rel="noopener">VICE | contributor &rarr;</a></p>
       <p class="cv-plain"><a href="https://www.sleek-mag.com/author/maansi-jain/" target="_blank" rel="noopener">SLEEK | contributor &rarr;</a></p>
