@@ -358,6 +358,48 @@ dialog img { width: 100%; height: 100%; object-fit: contain; padding: 20px; }
   .cap { padding: 0 20px 24px; }
   .xh .scroller { margin-left: -20px; margin-right: -20px; }
 }
+/* ── BIO WALL, EDUCATION, PORTRAIT ── */
+.bio-section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bio-wall { padding: 40px; border-right: 1px solid #e8321a; margin: 0; }
+.bio-wall figcaption { font-size: 11px; font-style: italic; color: #767676; letter-spacing: 0.05em; margin-top: 12px; }
+.wall { display: grid; aspect-ratio: 1; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(12, 1fr); gap: 2px; }
+.wall i { background-image: url('/images/van-hofen/maansi-jain-arms-lengths-distances-square.jpg'); background-size: 800% 1200%; }
+.wall i.off { visibility: hidden; }
+.bio-tag { font-size: clamp(52px, 7.2vw, 104px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.88; text-transform: uppercase; color: #e8321a; margin-bottom: 32px; }
+.bio-tag span { display: block; color: #111; }
+.ed { padding: 44px 40px 0; border-bottom: 1px solid #e8321a; }
+.ed-now { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: end; padding: 18px 0 34px; }
+.ed-year { font-size: 22.5vw; font-weight: 700; letter-spacing: -0.06em; line-height: 0.8; font-variant-numeric: tabular-nums; color: #e8321a; }
+.ed-items { display: grid; align-items: end; }
+.ed-item { grid-area: 1 / 1; visibility: hidden; }
+.ed-item.on { visibility: visible; }
+.ed-item h3 { font-size: clamp(36px, 3.9vw, 58px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; text-transform: uppercase; }
+.ed-item p { font-size: 16px; line-height: 1.45; color: #333; margin-top: 14px; }
+.ed-years { display: flex; margin: 0 -40px; border-top: 1px solid #e8321a; }
+.ed-years button { flex: 1; height: 64px; padding: 0; font: inherit; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #111; background: none; border: 0; border-right: 1px solid #e8321a; border-radius: 0; cursor: pointer; }
+.ed-years button:last-child { border-right: 0; }
+.ed-years button:hover { color: #e8321a; }
+.ed-years button[aria-pressed="true"] { background: #e8321a; color: #fff; }
+.ed-years button:focus-visible { outline: 3px solid #111; outline-offset: -3px; }
+.portrait .bio-image img { height: auto; min-height: 0; }
+.portrait-text { padding: 0 40px; align-self: end; }
+.portrait-text .cv-plain { font-size: clamp(16px, 1.7vw, 22px); line-height: 1.35; margin-bottom: 14px; color: #111; }
+.portrait-text .cv-section { grid-template-columns: 1fr; gap: 20px; border-bottom: 0; }
+@media (max-width: 800px) {
+  .bio-section { grid-template-columns: minmax(0, 1fr); }
+  .bio-wall { padding: 20px; border-right: 0; border-bottom: 1px solid #e8321a; }
+  .bio-tag { font-size: 15.5vw; margin-bottom: 26px; }
+  .ed { padding: 32px 20px 0; }
+  .ed-now { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-bottom: 26px; }
+  .ed-year { font-size: 38vw; }
+  .ed-items, .ed-now { align-items: start; }
+  .ed-item h3 { font-size: 9.4vw; }
+  .ed-item p { font-size: 15px; }
+  .ed-years { margin: 0 -20px; }
+  .ed-years button { font-size: 16px; height: 56px; }
+  .portrait-text { padding: 0 20px; }
+}
+
 /* ── PRESS ── a red bar steps down the list */
 .pr { margin: 0 -40px; border-bottom: 1px solid #e8321a; }
 .cv-section:has(+ .pr) { border-bottom: 0; }
@@ -405,14 +447,16 @@ dialog img { width: 100%; height: 100%; object-fit: contain; padding: 20px; }
   </div>
 </div>
 
-<!-- BIO + WORK IMAGE -->
+<!-- BIO: the van hofen wall beside the text -->
 <div class="bio-section">
 
-  <div class="bio-image">
-    <img src="images/IMG_6333 2.webp" alt="Work by maansi jain">
-  </div>
+  <figure class="bio-wall">
+    <div class="wall" id="wall" role="img" aria-label="arms length distances and other parallel realities by maansi jain, one image in 96 squares"></div>
+    <figcaption>arms length distances and other parallel realities</figcaption>
+  </figure>
 
   <div class="bio-text">
+    <h2 class="bio-tag">Bending <span>Reality</span></h2>
     <p>maansi jain (b. 1992 munich, germany) is an artist living and working between Berlin, Paris, NYC and New Delhi.</p>
     <p>Their practice engages photography as a material surface, transforming analog images into sculptural forms that interrogate memory, and collective notions of reality: indulging light as both a wave and a particle and a phenomenon beyond the ephemeral. Through processes of warping and reconfiguring light-sensitive media, they expand the photograph's purview from documentation and into myth.</p>
     <p>Alongside their sculptural positions, jain maintains an embodied works-on-paper practice, exploring temporal mapping, abstraction and surrealist figurations as systems to explore the limits of consciousness in encountered atomic matter. Their durational performances draw on feminist and South Asian modernist histories, reactivating figures such as Amrita Sher-Gil and Kamala Das through scent landscape making, photographic documentation, painting, drawing and text.</p>
@@ -421,24 +465,29 @@ dialog img { width: 100%; height: 100%; object-fit: contain; padding: 20px; }
 
 </div>
 
-<!-- CV SECTIONS -->
-<div class="cv-body">
-
-  <!-- EDUCATION -->
-  <div class="cv-section">
-    <div class="cv-section-label">Education</div>
-    <div class="cv-section-content">
-      <p class="cv-plain">New York University (2009–2013) | NYU Paris (2011) | NYU Berlin (2012)<br>
-      Bachelor of Science in Media, Culture, and Communication | French &amp; Studio Art | Dean's List</p>
-      <p class="cv-plain">Fashion Institute of Technology: Sewing and Patternmaking (2013)</p>
-      <p class="cv-plain">Sorbonne: Photography (2011)</p>
-      <p class="cv-plain">UPENN: Game Theory (2008)</p>
-      <p class="cv-plain">Columbia University: A Survey of Modern Mathematics (2007)</p>
-      <p class="cv-plain">Knickerbocker Furniture: Carpentry Apprenticeship (2018)</p>
+<!-- EDUCATION: tap a year. to add one, add an .ed-item and a button in the same order -->
+<section class="ed" id="education" aria-labelledby="ed-title">
+  <h2 class="cv-section-label" id="ed-title">Education</h2>
+  <div class="ed-now">
+    <div class="ed-year" aria-hidden="true">2007</div>
+    <div class="ed-items">
+    <div class="ed-item on"><h3>A Survey of Modern Mathematics</h3><p>2007<br>Columbia University</p></div>
+    <div class="ed-item"><h3>Game Theory</h3><p>2008<br>UPENN</p></div>
+    <div class="ed-item"><h3>Media, Culture, and Communication</h3><p>2009–2013<br>New York University, NYU Paris (2011), NYU Berlin (2012)<br>Bachelor of Science, French &amp; Studio Art, Dean's List</p></div>
+    <div class="ed-item"><h3>Photography</h3><p>2011<br>Sorbonne</p></div>
+    <div class="ed-item"><h3>Sewing and Patternmaking</h3><p>2013<br>Fashion Institute of Technology</p></div>
+    <div class="ed-item"><h3>Carpentry Apprenticeship</h3><p>2018<br>Knickerbocker Furniture</p></div>
     </div>
   </div>
+  <div class="ed-years" role="group" aria-label="year"><button type="button" aria-pressed="true">2007</button><button type="button" aria-pressed="false">2008</button><button type="button" aria-pressed="false">2009</button><button type="button" aria-pressed="false">2011</button><button type="button" aria-pressed="false">2013</button><button type="button" aria-pressed="false">2018</button></div>
+</section>
 
-  <!-- HONORS -->
+<!-- PORTRAIT + HONORS -->
+<div class="bio-section portrait">
+  <div class="bio-image">
+    <img src="images/IMG_6333 2.webp" width="2000" height="2414" loading="lazy" alt="portrait of maansi jain on a red leather sofa">
+  </div>
+  <div class="portrait-text">
   <div class="cv-section">
     <div class="cv-section-label">Honors</div>
     <div class="cv-section-content">
@@ -448,6 +497,11 @@ dialog img { width: 100%; height: 100%; object-fit: contain; padding: 20px; }
       <p class="cv-plain">College of Arts and Sciences Presidential Scholar (2009–2010)</p>
     </div>
   </div>
+  </div>
+</div>
+
+<!-- CV SECTIONS -->
+<div class="cv-body">
 
   <!-- SELECTED PUBLICATIONS -->
   <div class="cv-section">
@@ -722,6 +776,36 @@ const openHash = () => { const d = location.hash && document.getElementById(loca
 addEventListener('hashchange', openHash); openHash();
 }
 </script>
+<script>
+/* the wall: squares come off and go back up. education: the year counts to each stop until someone taps one */
+{
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), pick = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+const watch = (el, start, stop) => { let on = false; const go = () => { stop(); if (on && !calm.matches) start(); }; new IntersectionObserver(e => { on = e[0].isIntersecting; go(); }, { threshold: 0.25 }).observe(el); calm.addEventListener('change', go); };
+
+const wall = document.getElementById('wall'), sq = [];
+for (let r = 0; r < 12; r++) for (let c = 0; c < 8; c++) { const i = document.createElement('i'); i.style.backgroundPosition = `${c / 7 * 100}% ${r / 11 * 100}%`; wall.append(i); sq.push(i); }
+let wt = 0, queue = [], first = true;
+const clear = () => { clearInterval(wt); sq.forEach(i => i.classList.remove('off')); };
+watch(wall, () => {
+  const take = n => { queue = pick(sq).slice(0, n); queue.forEach(i => i.classList.add('off')); };
+  let rest = 0; take(first ? 96 : 24); first = false;
+  wt = setInterval(() => { if (queue.length) return queue.pop().classList.remove('off'); if (++rest > 70) { rest = 0; take(24); } }, 60);
+}, clear);
+
+const ed = document.getElementById('education'), year = ed.querySelector('.ed-year'), items = [...ed.querySelectorAll('.ed-item')], btns = [...ed.querySelectorAll('.ed-years button')];
+let k = 0, at = 2007, next = 0, roll = 0, chosen = false;
+const show = n => {
+  k = n; const to = +btns[n].textContent;
+  items.forEach((e, m) => e.classList.toggle('on', m === n)); btns.forEach((e, m) => e.setAttribute('aria-pressed', m === n));
+  clearInterval(roll); if (calm.matches) { at = to; year.textContent = at; return; }
+  roll = setInterval(() => { if (at === to) return clearInterval(roll); at += to > at ? 1 : -1; year.textContent = at; }, 55);
+};
+const halt = () => clearInterval(next);
+btns.forEach((b, n) => b.onclick = () => { chosen = true; halt(); show(n); });
+watch(ed, () => { if (!chosen) next = setInterval(() => show((k + 1) % btns.length), 2800); }, halt);
+}
+</script>
+<noscript><style>.ed-item { grid-area: auto; visibility: visible; } .ed-year, .ed-years { display: none; } .ed-items { gap: 24px; padding-bottom: 20px; } .wall { background: url('/images/van-hofen/maansi-jain-arms-lengths-distances-square.jpg') center / cover; }</style></noscript>
 <script>
 /* press: a red bar steps down the list while it is on screen; pauses under the mouse or keyboard */
 {
