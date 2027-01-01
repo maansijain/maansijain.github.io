@@ -1,9 +1,9 @@
-# Checks the J Research Center YouTube channel every hour and adds new protocols
+# Checks the J Research Center YouTube channel once a day, after the 18:00 Berlin release, and adds new protocols
 # to maansijain.com/jresearchcenter/. To stop it: Actions tab, this workflow, Disable.
 name: J Research Center page
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '37 17 * * *' # 17:37 UTC: 18:37 in Berlin in winter, 19:37 in summer
   workflow_dispatch:
   push:
     branches: [main]
@@ -15,9 +15,9 @@ concurrency: jresearchcenter
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: python3 .github/scripts/jrc_update.py
       - name: Save changes, if any
         env:

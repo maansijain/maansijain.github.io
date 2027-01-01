@@ -19,7 +19,7 @@ STATE = os.path.join(ROOT, 'videos.json')
 NS = {'a': 'http://www.w3.org/2005/Atom', 'y': 'http://www.youtube.com/xml/schemas/2015', 'm': 'http://search.yahoo.com/mrss/'}
 
 
-def get(url, tries=4):
+def get(url, tries=4, wait=5):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (maansijain.com page updater)', 'Accept-Language': 'en'})
@@ -29,7 +29,7 @@ def get(url, tries=4):
             print(f'try {i + 1} failed for {url}: {e}')
             if i == tries - 1:
                 raise
-            time.sleep(5 * (i + 1))
+            time.sleep(wait * (i + 1))
 
 
 def first_lower(s):
@@ -97,7 +97,7 @@ def main():
         sys.exit('the list of protocols was not found in the page')
     cards = {re.search(r'jrc-youtube-(\d{3})', li)[1]: li for li in re.findall(r'<li>.*?</li>', block[2], re.S)}
     state = json.load(open(STATE, encoding='utf-8')) if os.path.exists(STATE) else {}
-    found = sorted(sessions(get(FEED)), key=lambda v: v['n'])
+    found = sorted(sessions(get(FEED, 6, 60)), key=lambda v: v['n'])
     print('on youtube:', ', '.join(v['n'] for v in found) or 'none in the latest feed')
     for v in found:
         if v['n'] in cards:
