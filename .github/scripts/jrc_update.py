@@ -152,6 +152,64 @@ def add_shorts(page, feed, state):
     return page.replace(deck[0], deck[1] + ''.join(game[:GAME_MAX]) + deck[3], 1)
 
 
+# feed of the channel's full sessions only, so dates of older ones can be read too
+LONG_FEED = f'https://www.youtube.com/feeds/videos.xml?playlist_id=UULF{CHANNEL[2:]}'
+DATES = os.path.join(ROOT, 'dates.json')
+URL = 'https://maansijain.com/jresearchcenter/'
+
+
+def plain(s):
+    return html.unescape(re.sub(r'<[^>]+>', ' ', s)).strip()
+
+
+def add_schema(page, feed):
+    """hidden structured data: what J Research Center is, and its full sessions as videos."""
+    dates = json.load(open(DATES, encoding='utf-8')) if os.path.exists(DATES) else {}
+    feeds = [feed]
+    try:
+        feeds.append(get(LONG_FEED, 2))
+    except Exception as e:
+        print(f'no feed of full sessions today: {e}')
+    for f in feeds:
+        for e in ET.fromstring(f).findall('a:entry', NS):
+            vid, day = e.findtext('y:videoId', '', NS), e.findtext('a:published', '', NS)
+            if day and '/shorts/' not in (e.find('a:link', NS).get('href', '') if e.find('a:link', NS) is not None else ''):
+                dates.setdefault(vid, day)
+    videos = [('SbCXHaPsqZo', "What Is EFT Tapping? A Complete Beginner's Guide", 'an introduction to EFT tapping and the nine tapping points. no prior experience is required.', '6:08')]
+    block = re.search(r'<ul class="eps">\n(.*?)\n\s*</ul>', page, re.S)
+    for li in re.findall(r'<li>.*?</li>', block[1], re.S):
+        vid = re.search(r'watch\?v=([\w-]{11})', li)[1]
+        hook = plain(re.search(r'<span class="hook">(.*?)</span>', li, re.S)[1])
+        meta = re.search(r'<span class="meta">(.*?)</span>', li, re.S)[1].split('<br>')
+        t = re.search(r', (\d+:\d\d)$', meta[-1])
+        name = plain(meta[0]) if len(meta) > 1 else hook
+        videos.append((vid, name, f'{hook} a free guided session by J Research Center, a fictional research institute.' if len(meta) > 1 else name, t[1] if t else ''))
+    items = []
+    for vid, name, text, t in videos:
+        if vid not in dates:
+            print(f'no date known yet for {vid}, left out of the search data')
+            continue
+        v = {'@type': 'VideoObject', 'name': name, 'description': text, 'uploadDate': dates[vid],
+             'thumbnailUrl': f'https://i.ytimg.com/vi/{vid}/hqdefault.jpg', 'url': f'https://www.youtube.com/watch?v={vid}',
+             'embedUrl': f'https://www.youtube.com/embed/{vid}', 'inLanguage': 'en', 'isPartOf': {'@id': URL + '#center'}}
+        if t:
+            v['duration'] = 'PT{}M{}S'.format(*map(int, t.split(':')))
+        items.append(v)
+    graph = [
+        {'@type': 'CreativeWorkSeries', '@id': URL + '#center', 'name': 'J Research Center', 'url': URL, 'inLanguage': 'en',
+         'description': 'a fictional, artist led research institute with free guided EFT tapping sessions. the institution and its personnel are fictional. the practice is real.',
+         'about': ['EFT tapping', 'Emotional Freedom Techniques', 'money anxiety', 'scarcity mindset', 'receiving money'],
+         'sameAs': ['https://www.youtube.com/@jresearchcenter']},
+        {'@type': 'WebPage', '@id': URL, 'url': URL, 'name': plain(re.search(r'<title>(.*?)</title>', page)[1]), 'inLanguage': 'en',
+         'mainEntity': {'@id': URL + '#center'}, 'isPartOf': {'@type': 'WebSite', 'url': 'https://maansijain.com/'}}] + items
+    data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    with open(DATES, 'w', encoding='utf-8') as f:
+        json.dump(dict(sorted(dates.items())), f, indent=1)
+        f.write('\n')
+    print(f'search data: {len(items)} sessions')
+    return re.sub(r'(<script type="application/ld\+json" id="jrc-schema">).*?(</script>)', lambda m: m[1] + data + m[2], page, count=1, flags=re.S)
+
+
 def main():
     page = open(PAGE, encoding='utf-8').read()
     block = re.search(r'(<ul class="eps">\n)(.*?)(\n\s*</ul>)', page, re.S)
@@ -177,6 +235,7 @@ def main():
     page = re.sub(r'(<ul class="eps">\n).*?(\n\s*</ul>)', lambda m: m[1] + new + m[2], page, count=1, flags=re.S)
     page = re.sub(r'\s*<p class="label">Future transmissions</p>\s*<ul>\s*</ul>', '', page)
     page = add_shorts(page, feed, state)
+    page = add_schema(page, feed)
     with open(PAGE, 'w', encoding='utf-8') as f:
         f.write(page)
     with open(STATE, 'w', encoding='utf-8') as f:
