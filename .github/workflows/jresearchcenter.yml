@@ -1,4 +1,4 @@
-# Checks the J Research Center YouTube channel once a day, after the 18:00 Berlin release, and adds new protocols
+# Checks the J Research Center YouTube channel once a day, after the 18:00 Berlin release, and adds new protocols and Shorts
 # to maansijain.com/jresearchcenter/. To stop it: Actions tab, this workflow, Disable.
 name: J Research Center page
 on:

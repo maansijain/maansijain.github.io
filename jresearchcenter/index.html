@@ -57,6 +57,57 @@ h1 { font-size: clamp(40px, 7.4vw, 108px); white-space: nowrap; }
 .cv-title { position: absolute; left: 4cqw; bottom: 7.4cqw; font-size: 11cqw; font-weight: 700; line-height: .84; letter-spacing: -.035em; }
 .cv-foot { position: absolute; left: 4cqw; bottom: 3cqw; font-size: max(8px, 1.7cqw); letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
 
+/* tap along: swipe right on a line that sounds like you, left if not. red = your turn, as in the films */
+.tap { background: var(--red); color: var(--black); overflow-x: clip; }
+.tap .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px clamp(30px, 6vw, 100px); padding-block: clamp(42px, 6vw, 84px); align-items: center; }
+.tap h2 { color: var(--white); font-size: clamp(56px, 9.4vw, 136px); }
+.tap h2 span { color: var(--black); }
+.tap-note { font-size: 18px; margin-top: 20px; max-width: 27em; }
+.tap-head { align-self: end; }
+.tap-do { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-self: start; max-width: 560px; width: 100%; }
+.tap-do > * { font: 700 clamp(20px, 2vw, 26px)/1.1 Inter, Arial, sans-serif; min-height: 84px; border: 0; cursor: pointer; display: grid; place-items: center; text-align: center; padding: 10px; }
+.no { background: var(--white); color: var(--black); }
+.yes { background: var(--black); color: var(--white); }
+.tap-do > :focus-visible, .deck:focus-visible { outline: 4px solid var(--white); outline-offset: 4px; }
+.tap [hidden] { display: none; }
+.deck { grid-column: 2; grid-row: 1 / span 2; list-style: none; position: relative; width: 100%; max-width: 470px; aspect-ratio: 3 / 4; justify-self: center; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.deck li { container-type: inline-size; position: absolute; inset: 0; background: #000; color: var(--white); overflow: hidden; visibility: hidden; }
+.deck li.next { visibility: visible; transform: rotate(3deg); }
+.deck li.now { visibility: visible; z-index: 2; box-shadow: 0 0 0 4px var(--red); }
+.deck.playing li.next { visibility: hidden; }
+.deck li.out { transition: transform .26s linear; }
+.deck li.hint { animation: hint 1.8s .5s steps(1) 1; }
+@keyframes hint { 0%, 50% { transform: translateX(7%) rotate(4deg); } 25%, 75% { transform: none; } 50% { transform: translateX(-7%) rotate(-4deg); } }
+.g-bar { position: absolute; inset: 5cqw 6cqw auto; display: flex; justify-content: space-between; border-bottom: 3px solid var(--white); padding-bottom: 2cqw; font-size: max(10px, 2.5cqw); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.deck p { position: absolute; inset: 15cqw 6cqw auto; font-size: 9.8cqw; font-weight: 700; line-height: 1; letter-spacing: -.03em; }
+.deck svg { position: absolute; left: 0; bottom: 3cqw; width: 100%; height: auto; }
+/* the answer covers the words */
+.deck li::after { position: absolute; inset: 0; z-index: 3; display: none; place-items: center; text-align: center; font-size: 25cqw; font-weight: 700; line-height: .86; letter-spacing: -.05em; text-transform: uppercase; white-space: pre; }
+.deck li.is-yes::after { content: "that's\A me"; display: grid; background: #000; color: var(--red); }
+.deck li.is-no::after { content: "not\A me"; display: grid; background: var(--white); color: var(--black); }
+.deck.playing { aspect-ratio: 9 / 16; max-width: 360px; cursor: auto; }
+.deck iframe { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; border: 0; background: #000; }
+.deck .open { position: absolute; inset: 0; z-index: 4; background: #000; color: var(--white); display: grid; place-content: center; gap: 18px; text-align: center; font-weight: 700; font-size: 30px; line-height: 1.05; padding: 24px; }
+.deck .open span { background: var(--red); font-size: 19px; padding: 16px 20px; justify-self: center; }
+
+/* every short, side by side */
+.reel { padding-block: clamp(50px, 7vw, 96px) clamp(44px, 6vw, 80px); }
+.reel-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+.reel-go { display: flex; gap: 10px; }
+.reel-go button { width: 64px; height: 64px; border: 0; cursor: pointer; font: 700 26px/1 Inter, Arial, sans-serif; background: var(--white); color: var(--black); }
+.reel-go button:hover { background: var(--red); }
+.reel ul { list-style: none; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--side), calc((100vw - 1440px) / 2 + var(--side))); padding: 30px max(var(--side), calc((100vw - 1440px) / 2 + var(--side))) 20px; scrollbar-color: var(--red) #333; scrollbar-width: thin; }
+.reel li { flex: 0 0 clamp(218px, 21vw, 290px); scroll-snap-align: start; }
+.reel a { container-type: inline-size; display: block; position: relative; aspect-ratio: 2 / 3; background: #000; overflow: hidden; }
+.reel a:hover { outline: 3px solid var(--red); }
+.reel a svg, .reel a img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.r-bar { position: absolute; inset: 0 6cqw auto; border-top: 3px solid var(--white); }
+.r-title { position: absolute; left: 7cqw; top: 7cqw; font-size: 13cqw; font-weight: 700; line-height: .92; letter-spacing: -.035em; }
+.r-sub { position: absolute; inset: auto 7cqw 5cqw; min-height: 15cqw; font-size: 5.700cqw; line-height: 1.25; }
+.reel li.playing { flex-basis: clamp(270px, 27vw, 360px); }
+.reel iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; background: #000; }
+.reel a[hidden] { display: none; }
+
 /* start here */
 .start { background: var(--white); color: var(--black); }
 .start .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 26px clamp(26px, 4vw, 60px); align-items: center; padding-block: clamp(44px, 6vw, 84px); }
@@ -115,6 +166,14 @@ h1 { font-size: clamp(40px, 7.4vw, 108px); white-space: nowrap; }
   .bar { font-size: 10px; letter-spacing: .1em; padding-top: 18px; }
   .eps { grid-template-columns: minmax(0, 1fr); }
   .eps > li { grid-column: 1 / -1 !important; }
+  .tap .wrap { grid-template-columns: minmax(0, 1fr); }
+  .tap h2 { font-size: 16.4vw; white-space: nowrap; }
+  .tap-note { margin-top: 12px; font-size: 17px; }
+  .deck { grid-column: 1; grid-row: auto; max-width: none; }
+  .tap-do { max-width: none; gap: 10px; }
+  .reel-go { display: none; }
+  .reel li { flex-basis: 64vw; }
+  .reel li.playing { flex-basis: 78vw; }
   .future li { grid-template-columns: 44px minmax(0, 1fr); }
   .future li i { grid-column: 2; }
   .body { max-height: 460px; }
@@ -147,6 +206,21 @@ h1 { font-size: clamp(40px, 7.4vw, 108px); white-space: nowrap; }
       <g class="p2"><path d="M65 145L52 156L42 150" stroke-width="5.500"/><path d="M64 174L74 191L60 210" stroke-width="7.500"/><path d="M61 174L58 193L36 203" stroke-width="7.500"/><path d="M16 140H38M10 152H36M8 165H28" stroke-width="1.300"/></g>
     </g>
   </svg>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="s-run" viewBox="0 0 181 272"><path fill="#e8321a" d="M79 141L115 135L120 160L84 167z"/><g fill="none" stroke="#f2f2f2" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><path d="M10 214.500H171"/><path d="M128 185.500H162V214H128zM128 199.500H162M134 162.500H158V185H134zM10 144H34M6 156H30M12 169H32"/><circle cx="73" cy="126" r="9.500" fill="#f2f2f2" stroke="none"/><path d="M69 147L64 168" stroke-width="15"/><path d="M73 146L84 153L92 149M65 145L49 149L39 141" stroke-width="5.500"/><path d="M66 173L81 185L74 210M61 174L46 190L22 185" stroke-width="7.500"/></g></symbol><symbol id="s-crowd" viewBox="0 0 181 272"><path fill="#e8321a" d="M55 96h71v50h-71z"/><g fill="none" stroke="#f2f2f2" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><path d="M10 214.500H171"/><path d="M55 153H73M55 157H68"/><circle cx="28" cy="131" r="9.500" fill="#f2f2f2" stroke="none"/><path d="M28 151L27 177" stroke-width="15"/><path d="M24 181L21 209M31 181L33 209" stroke-width="7.500"/><circle cx="91" cy="131" r="9.500" fill="#f2f2f2" stroke="none"/><path d="M91 151L90 177" stroke-width="15"/><path d="M87 181L84 209M94 181L96 209" stroke-width="7.500"/><circle cx="151" cy="131" r="9.500" fill="#f2f2f2" stroke="none"/><path d="M151 151L150 177" stroke-width="15"/><path d="M147 181L144 209M154 181L156 209" stroke-width="7.500"/></g></symbol><symbol id="s-sofa" viewBox="0 0 181 272"><path fill="#e8321a" d="M100 92h63v50h-63z"/><g fill="none" stroke="#f2f2f2" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><path d="M10 214.500H171"/><path d="M100 149H118M100 153H112M13 214V184H22V198H66V214M94 142V214M87 142L91 133H97L101 142z"/><circle cx="51" cy="161" r="9.500" fill="#f2f2f2" stroke="none"/><path d="M50 181L51 192" stroke-width="15"/><path d="M54 197L68 198L71 210" stroke-width="7.500"/></g></symbol><symbol id="s-paddle" viewBox="0 0 181 272"><path fill="#e8321a" d="M110 126h34v44h-34z"/><g fill="none" stroke="#f2f2f2" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><path d="M10 214.500H171"/><path d="M105 173H150V214H105z"/><circle cx="140" cy="165" r="4" fill="#f2f2f2" stroke="none"/><circle cx="71" cy="109" r="7.500" fill="#f2f2f2" stroke="none"/><circle cx="51" cy="120" r="9.500" fill="#f2f2f2" stroke="none"/><path d="M51 140L50 166" stroke-width="15"/><path d="M47 170L44 209M54 170L56 209" stroke-width="7.500"/><path d="M56 140L69 136L71 116" stroke-width="5.500"/></g></symbol><symbol id="s-sold" viewBox="0 0 181 272"><path fill="#e8321a" d="M30 102h121v88h-121z"/><g fill="none" stroke="#f2f2f2" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><path d="M10 214.500H171"/><path d="M30 198H48M30 203H42"/><circle cx="144" cy="184" r="12" fill="#f2f2f2" stroke="none"/></g></symbol><symbol id="s-easel" viewBox="0 0 181 272"><path fill="#e8321a" d="M103 132h50v38h-50z"/><g fill="none" stroke="#f2f2f2" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><path d="M10 214.500H171"/><path d="M14 185H79V214H14zM14 197H79M128 132V125M115 170L104 214M141 170L152 214M128 170V214M166 132V214M159 132L163 123H169L173 132z"/><circle cx="147" cy="164" r="3.500" fill="#f2f2f2" stroke="none"/><circle cx="53" cy="124" r="9.500" fill="#f2f2f2" stroke="none"/><path d="M53 144L52 170" stroke-width="15"/><path d="M49 174L46 209M56 174L58 209" stroke-width="7.500"/><path d="M57 144L70 136L62 124" stroke-width="5.500"/></g></symbol><symbol id="s-crates" viewBox="0 0 181 272"><path fill="#e8321a" d="M62 114L116 108L120 145L66 153z"/><g fill="none" stroke="#f2f2f2" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><path d="M10 214.500H171"/><path d="M50 153.500H131V214H50zM50 174H131M50 194H131"/></g></symbol><symbol id="s-viewer" viewBox="0 0 181 272"><path fill="#e8321a" d="M88 102h78v57h-78z"/><g fill="none" stroke="#f2f2f2" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><path d="M10 214.500H171"/><path d="M88 165H106M88 169H100M18 199H70M26 199V214M62 199V214"/><circle cx="48" cy="126" r="9.500" fill="#f2f2f2" stroke="none"/><path d="M48 146L47 172" stroke-width="15"/><path d="M44 176L41 209M51 176L53 209" stroke-width="7.500"/></g></symbol><symbol id="s-tapping" viewBox="0 0 181 272"><path fill="#e8321a" d="M104 112h46v58h-46z"/><g fill="none" stroke="#f2f2f2" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><path d="M10 214.500H171"/><path d="M104 178H122M104 183H116M50 110L45 104M43 119L36 117"/><circle cx="62" cy="126" r="9.500" fill="#f2f2f2" stroke="none"/><path d="M62 146L61 172" stroke-width="15"/><path d="M58 176L55 209M65 176L67 209" stroke-width="7.500"/><path d="M67 146L80 128L68 115" stroke-width="5.500"/></g></symbol></svg>
+<section class="tap" id="tapalong" aria-label="tap along"><div class="wrap">
+  <div class="tap-head">
+    <h2>tap <span>along</span></h2>
+    <p class="tap-note">swipe right if the line sounds like you, left if it doesn't. it takes less than a minute.</p>
+  </div>
+  <ul class="deck" tabindex="0" aria-label="lines to swipe. right arrow: that's me. left arrow: not me"><li data-v="tqyqgfh_Cko" data-full="sf0pSZ7pJgM" data-len="12 minutes"><span class="g-bar"><span>J Research Center</span><span>001</span></span><p>perhaps relaxing feels financially irresponsible.</p><svg viewBox="0 88 181 130" aria-hidden="true"><use href="#s-crowd" width="181" height="272"/></svg></li><li data-v="8Z9-c3Tovow" data-full="t4F8NORmdIY" data-len="9 minutes"><span class="g-bar"><span>J Research Center</span><span>003</span></span><p>perhaps I am accustomed to being the engine.</p><svg viewBox="0 88 181 130" aria-hidden="true"><use href="#s-paddle" width="181" height="272"/></svg></li><li data-v="x8DfB2khuuo" data-full="3kYE78jqIhE" data-len="11 minutes"><span class="g-bar"><span>J Research Center</span><span>002</span></span><p>the belief that ease is suspicious.</p><svg viewBox="0 88 181 130" aria-hidden="true"><use href="#s-paddle" width="181" height="272"/></svg></li><li data-v="RUjyY7_3ApU" data-full="qgWaLh5Mx8k" data-len="13 minutes"><span class="g-bar"><span>J Research Center</span><span>007</span></span><p>does receiving money make you feel uncomfortable?</p><svg viewBox="0 88 181 130" aria-hidden="true"><use href="#s-run" width="181" height="272"/></svg></li><li data-v="iACM96jOBVw" data-full="qgWaLh5Mx8k" data-len="13 minutes"><span class="g-bar"><span>J Research Center</span><span>007</span></span><p>the feeling that I need to justify what I receive.</p><svg viewBox="0 88 181 130" aria-hidden="true"><use href="#s-sold" width="181" height="272"/></svg></li><li data-v="3vClPqzgAjI" data-full="sf0pSZ7pJgM" data-len="12 minutes"><span class="g-bar"><span>J Research Center</span><span>001</span></span><p>this pressure to make enough.</p><svg viewBox="0 88 181 130" aria-hidden="true"><use href="#s-sofa" width="181" height="272"/></svg></li><li data-v="ApgALhZ3q1k" data-full="sf0pSZ7pJgM" data-len="12 minutes"><span class="g-bar"><span>J Research Center</span><span>001</span></span><p>perhaps worrying has become your way of feeling financially responsible.</p><svg viewBox="0 88 181 130" aria-hidden="true"><use href="#s-run" width="181" height="272"/></svg></li></ul>
+  <div class="tap-do"><button type="button" class="no">not me</button><button type="button" class="yes">that's me</button><button type="button" class="no" data-again hidden>another one</button><a class="yes" data-full target="_blank" rel="noopener" hidden>the full session</a></div>
+</div></section>
+
+<section class="reel" id="shorts" aria-label="short transmissions">
+  <div class="wrap reel-head"><h2>short <em>transmissions</em></h2><div class="reel-go"><button type="button" aria-label="previous shorts">&larr;</button><button type="button" aria-label="next shorts">&rarr;</button></div></div>
+  <ul tabindex="0" aria-label="all shorts, swipe to look through them"><li><a href="https://www.youtube.com/shorts/RUjyY7_3ApU" target="_blank" rel="noopener" data-v="RUjyY7_3ApU" aria-label="receiving money: does receiving money make you feel uncomfortable?"><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-run"/></svg><span class="r-bar"></span><span class="r-title">RECEIVING<br><em>MONEY</em></span><span class="r-sub">does receiving money make you feel uncomfortable?</span></a></li><li><a href="https://www.youtube.com/shorts/tqyqgfh_Cko" target="_blank" rel="noopener" data-v="tqyqgfh_Cko" aria-label="money anxiety: perhaps relaxing feels financially irresponsible."><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-crowd"/></svg><span class="r-bar"></span><span class="r-title">MONEY<br><em>ANXIETY</em></span><span class="r-sub">perhaps relaxing feels financially irresponsible.</span></a></li><li><a href="https://www.youtube.com/shorts/xUw6AFb7bIc" target="_blank" rel="noopener" data-v="xUw6AFb7bIc" aria-label="i can receive: the responsibility of making things happen"><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-sofa"/></svg><span class="r-bar"></span><span class="r-title">I CAN<br><em>RECEIVE</em></span><span class="r-sub">the responsibility of making things happen</span></a></li><li><a href="https://www.youtube.com/shorts/ApgALhZ3q1k" target="_blank" rel="noopener" data-v="ApgALhZ3q1k" aria-label="money anxiety: perhaps worrying has become your way of feeling financially responsible."><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-run"/></svg><span class="r-bar"></span><span class="r-title">MONEY<br><em>ANXIETY</em></span><span class="r-sub">perhaps worrying has become your way of feeling financially responsible.</span></a></li><li><a href="https://www.youtube.com/shorts/x8DfB2khuuo" target="_blank" rel="noopener" data-v="x8DfB2khuuo" aria-label="life can be easier: the belief that ease is suspicious."><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-paddle"/></svg><span class="r-bar"></span><span class="r-title">LIFE CAN BE<br><em>EASIER</em></span><span class="r-sub">the belief that ease is suspicious.</span></a></li><li><a href="https://www.youtube.com/shorts/8Z9-c3Tovow" target="_blank" rel="noopener" data-v="8Z9-c3Tovow" aria-label="i can receive: perhaps I am accustomed to being the engine."><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-paddle"/></svg><span class="r-bar"></span><span class="r-title">I CAN<br><em>RECEIVE</em></span><span class="r-sub">perhaps I am accustomed to being the engine.</span></a></li><li><a href="https://www.youtube.com/shorts/6lGuP4Cj3eI" target="_blank" rel="noopener" data-v="6lGuP4Cj3eI" aria-label="receiving money: receiving, retaining and enjoying"><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-sold"/></svg><span class="r-bar"></span><span class="r-title">RECEIVING<br><em>MONEY</em></span><span class="r-sub">receiving, retaining and enjoying</span></a></li><li><a href="https://www.youtube.com/shorts/iACM96jOBVw" target="_blank" rel="noopener" data-v="iACM96jOBVw" aria-label="receiving money: the feeling that I need to justify what I receive."><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-sold"/></svg><span class="r-bar"></span><span class="r-title">RECEIVING<br><em>MONEY</em></span><span class="r-sub">the feeling that I need to justify what I receive.</span></a></li><li><a href="https://www.youtube.com/shorts/UZ9eWKpoKSM" target="_blank" rel="noopener" data-v="UZ9eWKpoKSM" aria-label="i can receive: perhaps you have become exceptionally competent at making things happen."><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-easel"/></svg><span class="r-bar"></span><span class="r-title">I CAN<br><em>RECEIVE</em></span><span class="r-sub">perhaps you have become exceptionally competent at making things happen.</span></a></li><li><a href="https://www.youtube.com/shorts/seH4d1I64ZY" target="_blank" rel="noopener" data-v="seH4d1I64ZY" aria-label="money anxiety: expanding possibility"><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-sofa"/></svg><span class="r-bar"></span><span class="r-title">MONEY<br><em>ANXIETY</em></span><span class="r-sub">expanding possibility</span></a></li><li><a href="https://www.youtube.com/shorts/3vClPqzgAjI" target="_blank" rel="noopener" data-v="3vClPqzgAjI" aria-label="money anxiety: this pressure to make enough."><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-sofa"/></svg><span class="r-bar"></span><span class="r-title">MONEY<br><em>ANXIETY</em></span><span class="r-sub">this pressure to make enough.</span></a></li><li><a href="https://www.youtube.com/shorts/5BcRi4PwuXo" target="_blank" rel="noopener" data-v="5BcRi4PwuXo" aria-label="receiving money: expanding the capacity to receive"><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-easel"/></svg><span class="r-bar"></span><span class="r-title">RECEIVING<br><em>MONEY</em></span><span class="r-sub">expanding the capacity to receive</span></a></li><li><a href="https://www.youtube.com/shorts/wsllxM_Qpjk" target="_blank" rel="noopener" data-v="wsllxM_Qpjk" aria-label="money anxiety: cultivating material ease"><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-crates"/></svg><span class="r-bar"></span><span class="r-title">MONEY<br><em>ANXIETY</em></span><span class="r-sub">cultivating material ease</span></a></li><li><a href="https://www.youtube.com/shorts/ud30NYtTR5s" target="_blank" rel="noopener" data-v="ud30NYtTR5s" aria-label="receiving money: releasing the conditions placed upon receiving"><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-viewer"/></svg><span class="r-bar"></span><span class="r-title">RECEIVING<br><em>MONEY</em></span><span class="r-sub">releasing the conditions placed upon receiving</span></a></li><li><a href="https://www.youtube.com/shorts/6OCEmnCS7bA" target="_blank" rel="noopener" data-v="6OCEmnCS7bA" aria-label="money anxiety: releasing the necessity of worry"><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-run"/></svg><span class="r-bar"></span><span class="r-title">MONEY<br><em>ANXIETY</em></span><span class="r-sub">releasing the necessity of worry</span></a></li><li><a href="https://www.youtube.com/shorts/itH5TUzrRQg" target="_blank" rel="noopener" data-v="itH5TUzrRQg" aria-label="receiving money: examining what receiving asks of me"><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-crowd"/></svg><span class="r-bar"></span><span class="r-title">RECEIVING<br><em>MONEY</em></span><span class="r-sub">examining what receiving asks of me</span></a></li><li><a href="https://www.youtube.com/shorts/ymB82wIOuWc" target="_blank" rel="noopener" data-v="ymB82wIOuWc" aria-label="money anxiety: examining the protective function of worry"><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-paddle"/></svg><span class="r-bar"></span><span class="r-title">MONEY<br><em>ANXIETY</em></span><span class="r-sub">examining the protective function of worry</span></a></li><li><a href="https://www.youtube.com/shorts/F7vFczMTpLk" target="_blank" rel="noopener" data-v="F7vFczMTpLk" aria-label="receiving money: the discomfort of receiving"><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-sold"/></svg><span class="r-bar"></span><span class="r-title">RECEIVING<br><em>MONEY</em></span><span class="r-sub">the discomfort of receiving</span></a></li><li><a href="https://www.youtube.com/shorts/NyvroVFN1XQ" target="_blank" rel="noopener" data-v="NyvroVFN1XQ" aria-label="money anxiety: acknowledging financial anxiety"><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-viewer"/></svg><span class="r-bar"></span><span class="r-title">MONEY<br><em>ANXIETY</em></span><span class="r-sub">acknowledging financial anxiety</span></a></li><li><a href="https://www.youtube.com/shorts/EkKgMrokHJg" target="_blank" rel="noopener" data-v="EkKgMrokHJg" aria-label="receiving money: start here"><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-run"/></svg><span class="r-bar"></span><span class="r-title">RECEIVING<br><em>MONEY</em></span><span class="r-sub">start here</span></a></li><li><a href="https://www.youtube.com/shorts/ev4PkPlJiX0" target="_blank" rel="noopener" data-v="ev4PkPlJiX0" aria-label="money anxiety: start here"><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-run"/></svg><span class="r-bar"></span><span class="r-title">MONEY<br><em>ANXIETY</em></span><span class="r-sub">start here</span></a></li><li><a href="https://www.youtube.com/shorts/LwyBp1EG75I" target="_blank" rel="noopener" data-v="LwyBp1EG75I" aria-label="start here: what is EFT tapping?"><svg viewBox="0 0 181 272" aria-hidden="true"><use href="#s-tapping"/></svg><span class="r-bar"></span><span class="r-title">START<br><em>HERE</em></span><span class="r-sub">what is EFT tapping?</span></a></li></ul>
 </section>
 
 <section class="start" id="start"><div class="wrap">
@@ -247,6 +321,87 @@ h1 { font-size: clamp(40px, 7.4vw, 108px); white-space: nowrap; }
     if (!e.isIntersecting) return stop();
     if (!done && !timer) timer = setInterval(() => { n = (n + 1) % 9; show(n); }, 1500);
   }).observe(document.getElementById('points'));
+})();
+
+/* shorts play inside the page on maansijain.com. youtube is only contacted after a press. */
+const jrcLive = /(^|\.)maansijain\.com$/.test(location.hostname);
+const jrcPlayer = (v, title) => {
+  const f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + v + '?autoplay=1&playsinline=1&rel=0';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.title = title;
+  return f;
+};
+const jrcCount = (p) => { try { window.goatcounter.count({ path: p, title: 'jrc shorts', event: true }); } catch (_) {} };
+
+/* the swipe game */
+(() => {
+  const box = document.getElementById('tapalong'), deck = box.querySelector('.deck'), cards = [...deck.children];
+  const [no, yes, again, full] = box.querySelector('.tap-do').children;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, x0 = null, y0 = 0, dx = 0, busy = false, playing = false;
+  const card = () => cards[i];
+  const lay = () => cards.forEach((c, k) => { c.className = k === i ? 'now' : k === (i + 1) % cards.length ? 'next' : ''; c.style.transform = ''; });
+  const stamp = (d) => { card().classList.toggle('is-yes', d > 0); card().classList.toggle('is-no', d < 0); };
+  const play = () => {
+    const c = card(), d = c.dataset, line = c.querySelector('p').textContent;
+    playing = true; deck.classList.add('playing'); lay();
+    if (jrcLive) deck.append(jrcPlayer(d.v, line));
+    else {
+      const a = document.createElement('a'), s = document.createElement('span');
+      a.className = 'open'; a.href = 'https://www.youtube.com/shorts/' + d.v; a.target = '_blank'; a.rel = 'noopener';
+      s.textContent = 'tap with me'; a.append(line, s); deck.append(a);
+    }
+    no.hidden = yes.hidden = true; again.hidden = full.hidden = false;
+    full.href = 'https://www.youtube.com/watch?v=' + d.full; full.textContent = 'the full session' + (d.len ? ', ' + d.len : '');
+    jrcCount('jrc-tapalong-' + d.v);
+  };
+  const answer = (d, pause = 420) => { /* d: 1 that's me, -1 not me */
+    if (busy || playing) return;
+    busy = true; stamp(d); const c = card(); c.classList.remove('hint');
+    setTimeout(() => {
+      c.classList.add('out'); c.style.transform = still ? '' : 'translateX(' + d * 130 + '%) rotate(' + d * 16 + 'deg)';
+      setTimeout(() => { busy = false; if (d > 0) play(); else { i = (i + 1) % cards.length; lay(); } }, still ? 0 : 260);
+    }, pause);
+  };
+  yes.addEventListener('click', () => answer(1));
+  no.addEventListener('click', () => answer(-1));
+  again.addEventListener('click', () => {
+    deck.querySelectorAll('iframe, .open').forEach((e) => e.remove()); deck.classList.remove('playing'); playing = false;
+    no.hidden = yes.hidden = false; again.hidden = full.hidden = true; i = (i + 1) % cards.length; lay();
+  });
+  deck.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); answer(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); answer(-1); } });
+  deck.addEventListener('pointerdown', (e) => { if (busy || playing || e.button) return; x0 = e.clientX; y0 = e.clientY; dx = 0; card().classList.remove('hint'); deck.setPointerCapture(e.pointerId); });
+  deck.addEventListener('pointermove', (e) => {
+    if (x0 === null) return; dx = e.clientX - x0;
+    card().style.transform = 'translateX(' + dx + 'px) rotate(' + dx / 22 + 'deg)';
+    stamp(Math.abs(dx) > 34 ? dx : 0);
+  });
+  const drop = (e) => {
+    if (x0 === null) return; const moved = Math.abs(dx) > 8 || Math.abs(e.clientY - y0) > 8; x0 = null;
+    if (e.type === 'pointerup' && Math.abs(dx) > 70) answer(Math.sign(dx), 60);
+    else if (e.type === 'pointerup' && !moved) answer(1); /* a tap on the card means that's me */
+    else { card().style.transform = ''; stamp(0); }
+  };
+  deck.addEventListener('pointerup', drop); deck.addEventListener('pointercancel', drop);
+  lay();
+  const hint = new IntersectionObserver(([e]) => { if (e.isIntersecting) { hint.disconnect(); if (!still && !playing) card().classList.add('hint'); } }, { threshold: .6 });
+  hint.observe(deck);
+})();
+
+/* the carousel */
+(() => {
+  const box = document.getElementById('shorts'), row = box.querySelector('ul'), [back, next] = box.querySelectorAll('.reel-go button');
+  const go = (d) => row.scrollBy({ left: d * Math.max(260, row.clientWidth * .7), behavior: 'auto' });
+  back.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+  row.addEventListener('keydown', (e) => { if (e.target === row && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); } });
+  row.addEventListener('click', (e) => {
+    const a = e.target.closest('a'); if (!a) return;
+    jrcCount('jrc-short-' + a.dataset.v);
+    if (!jrcLive || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const was = row.querySelector('.playing'); if (was) { was.querySelector('iframe').remove(); was.querySelector('a').hidden = false; was.classList.remove('playing'); }
+    const li = a.parentNode; a.hidden = true; li.classList.add('playing'); li.append(jrcPlayer(a.dataset.v, a.getAttribute('aria-label')));
+  });
 })();
 </script>
 </body>

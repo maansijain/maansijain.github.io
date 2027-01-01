@@ -5,6 +5,9 @@ description says "Protocol 005, The Inheritance of Scarcity, is a ...", the scri
   - saves the video's own YouTube thumbnail to jresearchcenter/covers/
   - adds a card with the hook, title and protocol name, in protocol order
   - removes that protocol from "future transmissions"
+New Shorts go to the front of the carousel with their real YouTube cover. A Short titled
+"LINE | EFT Tapping ..." also becomes a card in the swipe game, if its description links to a
+full session that is on the page.
 Only Season 01 (protocols 001 to 030) is handled. Existing cards are never changed.
 Run by .github/workflows/jresearchcenter.yml. Standard library only.
 """
@@ -90,6 +93,65 @@ def card(v, time_):
             f'<span class="hook">{lead}</span>\n<span class="meta">{meta}</span></a></li>')
 
 
+SCENES = ['crowd', 'paddle', 'run', 'sofa', 'easel', 'viewer', 'sold', 'crates']  # drawings already in the page
+GAME_MAX = 24
+
+
+def shorts(feed):
+    """every public Short in the feed, oldest first."""
+    out = []
+    for e in ET.fromstring(feed).findall('a:entry', NS):
+        vid, link = e.findtext('y:videoId', '', NS), e.find('a:link', NS)
+        if re.fullmatch(r'[\w-]{11}', vid) and link is not None and '/shorts/' in link.get('href', ''):
+            out.append({'id': vid, 'title': e.findtext('a:title', '', NS).strip(), 'text': e.findtext('m:group/m:description', '', NS) or ''})
+    return out[::-1]
+
+
+def short_cover(vid):
+    for size in ('oardefault', 'oar2', 'maxresdefault', 'hqdefault'):
+        try:
+            data = get(f'https://i.ytimg.com/vi/{vid}/{size}.jpg', 1)
+        except Exception:
+            continue
+        if data[:2] == b'\xff\xd8' and len(data) > 3000:
+            os.makedirs(os.path.join(ROOT, 'shorts'), exist_ok=True)
+            with open(os.path.join(ROOT, 'shorts', f'{vid}.jpg'), 'wb') as f:
+                f.write(data)
+            print(f'cover for {vid}: {size}')
+            return True
+    return False
+
+
+def add_shorts(page, feed, state):
+    reel = re.search(r'(<section class="reel".*?<ul[^>]*>)', page, re.S)
+    deck = re.search(r'(<ul class="deck"[^>]*>)(.*?)(</ul>)', page, re.S)
+    if not reel or not deck:
+        print('no shorts sections in the page')
+        return page
+    known = set(re.findall(r'youtube\.com/shorts/([\w-]{11})', page))
+    new_reel, game = '', re.findall(r'<li .*?</li>', deck[2], re.S)
+    for v in shorts(feed):
+        if v['id'] in known:
+            continue
+        if not short_cover(v['id']):
+            print(f'{v["id"]}: no cover yet, trying again next time')
+            continue
+        new_reel = (f'<li><a href="https://www.youtube.com/shorts/{v["id"]}" target="_blank" rel="noopener" data-v="{v["id"]}" '
+                    f'aria-label="{html.escape(v["title"])}"><img src="shorts/{v["id"]}.jpg" alt="" loading="lazy"></a></li>') + new_reel
+        print(f'added short: {v["title"]}')
+        line, _, rest = v['title'].partition(' | ')
+        n = next((n for n, full in state.items() if full in v['text']), None)
+        if rest.startswith('EFT Tapping') and n:
+            line = re.sub(r"\b(?!(?:EFT|I)\b)\w+", lambda m: m[0].lower(), line)
+            line += '' if line[-1] in '.?!' else '.'
+            m = re.search(rf'jrc-youtube-{n}".*?<span class="meta">[^<]*<br>[^<]*?, (\d+):\d\d</span>', page, re.S)
+            game.insert(0, f'<li data-v="{v["id"]}" data-full="{state[n]}" data-len="{m[1] + " minutes" if m else ""}">'
+                        f'<span class="g-bar"><span>J Research Center</span><span>{n}</span></span><p>{html.escape(line, quote=False)}</p>'
+                        f'<svg viewBox="0 88 181 130" aria-hidden="true"><use href="#s-{SCENES[len(game) % len(SCENES)]}" width="181" height="272"/></svg></li>')
+    page = page.replace(reel[1], reel[1] + new_reel, 1)
+    return page.replace(deck[0], deck[1] + ''.join(game[:GAME_MAX]) + deck[3], 1)
+
+
 def main():
     page = open(PAGE, encoding='utf-8').read()
     block = re.search(r'(<ul class="eps">\n)(.*?)(\n\s*</ul>)', page, re.S)
@@ -97,7 +159,8 @@ def main():
         sys.exit('the list of protocols was not found in the page')
     cards = {re.search(r'jrc-youtube-(\d{3})', li)[1]: li for li in re.findall(r'<li>.*?</li>', block[2], re.S)}
     state = json.load(open(STATE, encoding='utf-8')) if os.path.exists(STATE) else {}
-    found = sorted(sessions(get(FEED, 6, 60)), key=lambda v: v['n'])
+    feed = get(FEED, 6, 60)
+    found = sorted(sessions(feed), key=lambda v: v['n'])
     print('on youtube:', ', '.join(v['n'] for v in found) or 'none in the latest feed')
     for v in found:
         if v['n'] in cards:
@@ -113,6 +176,7 @@ def main():
     new = '\n'.join(cards[n] for n in sorted(cards))
     page = re.sub(r'(<ul class="eps">\n).*?(\n\s*</ul>)', lambda m: m[1] + new + m[2], page, count=1, flags=re.S)
     page = re.sub(r'\s*<p class="label">Future transmissions</p>\s*<ul>\s*</ul>', '', page)
+    page = add_shorts(page, feed, state)
     with open(PAGE, 'w', encoding='utf-8') as f:
         f.write(page)
     with open(STATE, 'w', encoding='utf-8') as f:
