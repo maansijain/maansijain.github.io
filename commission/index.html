@@ -26,11 +26,11 @@ a { color: inherit; text-decoration: none; }
 .hero { border-bottom: 1px solid #111; padding: 80px 40px 70px; }
 .hero-headline { font-size: clamp(52px, 9vw, 110px); font-weight: 700; line-height: 0.92; letter-spacing: -0.03em; text-transform: uppercase; }
 .hero-headline span { color: #e8321a; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid #111; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid #111; }
 .col { padding: 48px 40px 52px; border-right: 1px solid #111; display: flex; flex-direction: column; }
 .col:last-child { border-right: none; }
 .col-num { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #aaa; margin-bottom: 28px; }
-.col-title { font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; margin-bottom: 20px; }
+.col-title { min-height: 3em; font-size: clamp(24px, 3vw, 44px); font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; margin-bottom: 20px; }
 .col-title a { color: inherit; text-decoration: none; }
 .col-title a:hover { color: #e8321a; }
 .col-desc { font-size: 13px; line-height: 1.7; color: #444; flex: 1; margin-bottom: 36px; max-width: 360px; }
@@ -41,12 +41,16 @@ a { color: inherit; text-decoration: none; }
 .pf-list a { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #e8e8e8; font-size: 13px; }
 .pf-list a:hover { color: #e8321a; }
 .pf-go { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; white-space: nowrap; }
-.col-desc { flex: 0 !important; }
+.pf-was li:not(:last-child) { padding: 13px 0; border-bottom: 1px solid #e8e8e8; font-size: 13px; line-height: 1.5; }
+.col { scroll-margin-top: 0; }
+.col-btn { margin-top: auto; }
+.col-desc { flex: 0 0 auto !important; }
 @media (max-width: 800px) {
   .topbar { padding: 0 20px; }
   .topbar-place { display: none; }
   .hero { padding: 50px 20px 44px; }
   .grid { grid-template-columns: 1fr; }
+  .col-title { min-height: 0; font-size: 34px; }
   .col { border-right: none; border-bottom: 1px solid #111; padding: 36px 20px; }
   .col:last-child { border-bottom: none; }
 }
@@ -85,6 +89,20 @@ a { color: inherit; text-decoration: none; }
       <li><a href="/assets/portfolios/maansi-jain-ancient-art-herstory-2020.pdf" target="_blank" rel="noopener"><span>ancient art herstory, 2020</span><span class="pf-go">pdf &rarr;</span></a></li>
     </ul>
     <a class="col-btn" href="mailto:janusroth8@gmail.com?subject=art%20commission" aria-label="Enquire about commissioning conceptual art by maansi jain, Berlin">Enquire &rarr;</a>
+  </div>
+
+  <div class="col" id="poetry">
+    <div class="col-title"><a href="mailto:janusroth8@gmail.com?subject=poetry%20performance&amp;body=Hello%2C%0A%0AI%20would%20like%20to%20commission%20a%20poetry%20performance%20by%20maansi%20jain.%0A%0Aoccasion%3A%0Adate%3A%0Aplace%3A%0A%0Athank%20you" tabindex="-1">Commission<br>a poetry<br>performance</a></div>
+    <p class="col-desc">
+      poetry performed live, for your opening, launch, dinner or party.
+    </p>
+    <div class="pf-label">before</div>
+    <ul class="pf-list pf-was">
+      <li>poetry reading via bluetooth, AP Books, berlin, 2022</li>
+      <li>tomatoluv, lidar and poetry performance, New Fears Gallery, berlin, 2022</li>
+      <li><a href="https://slurrrrrrrp.gumroad.com/" target="_blank" rel="noopener"><span>read the poems</span><span class="pf-go">gumroad &rarr;</span></a></li>
+    </ul>
+    <a class="col-btn" href="mailto:janusroth8@gmail.com?subject=poetry%20performance&amp;body=Hello%2C%0A%0AI%20would%20like%20to%20commission%20a%20poetry%20performance%20by%20maansi%20jain.%0A%0Aoccasion%3A%0Adate%3A%0Aplace%3A%0A%0Athank%20you" aria-label="Enquire about commissioning a poetry performance by maansi jain">Enquire &rarr;</a>
   </div>
 
   <div class="col" id="photography">
